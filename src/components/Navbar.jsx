@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { X } from 'lucide-react';
 import { navLinks, siteMeta, socialLinks } from '../data/portfolioData';
 import { SocialIcon } from './IconMap';
@@ -8,6 +8,12 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState('');
   const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -68,7 +74,7 @@ export default function Navbar() {
             className="group relative inline-flex flex-col items-start focus:outline-none"
             aria-label={`${siteMeta.copyrightName} — Back to top`}
           >
-            <span className="font-display text-xl font-bold leading-none tracking-[-0.04em] text-[#171717]">
+            <span className="font-display text-xl font-bold leading-none tracking-[0.02em] text-[#171717]">
               {siteMeta.initials}
             </span>
             <span
@@ -121,6 +127,13 @@ export default function Navbar() {
             <span className="block h-[2px] w-4 bg-current" />
           </button>
         </div>
+
+        {/* Hairline scroll-depth progress bar across navbar edge */}
+        <motion.div
+          className="h-[2px] origin-left bg-[#7A5DC9]"
+          style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
+          aria-hidden="true"
+        />
       </header>
 
       {/* Full-screen dark mobile navigation drawer */}
@@ -140,7 +153,7 @@ export default function Navbar() {
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-[#292929] pb-4">
               <div className="inline-flex flex-col items-start">
-                <span className="font-display text-xl font-bold leading-none tracking-[-0.04em] text-white">
+                <span className="font-display text-xl font-bold leading-none tracking-[0.02em] text-white">
                   {siteMeta.initials}
                 </span>
                 <span className="mt-1 block h-[2px] w-full bg-[#7A5DC9]" />
@@ -170,7 +183,7 @@ export default function Navbar() {
                   <span className="font-display text-xs font-bold tracking-[0.2em] text-[#7A5DC9]">
                     {link.number}
                   </span>
-                  <span className="font-display text-3xl font-bold uppercase tracking-[-0.02em] text-[#F9F3E7] transition-colors group-hover:text-[#7A5DC9] sm:text-4xl">
+                  <span className="font-display text-3xl font-bold uppercase tracking-[0.015em] text-[#F9F3E7] transition-colors group-hover:text-[#7A5DC9] sm:text-4xl">
                     {link.label}
                   </span>
                 </motion.a>
@@ -193,7 +206,7 @@ export default function Navbar() {
                   </a>
                 ))}
               </div>
-              <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#77716B]">
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4CFC7]">
                 {siteMeta.role}
               </span>
             </div>

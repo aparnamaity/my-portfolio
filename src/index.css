@@ -10,7 +10,7 @@
   --color-obsidian: #111111;
   --color-card: #FFFFFF;
   --color-border-dark: #292929;
-  --color-muted: #77716B;
+  --color-muted: #1f2937;
 
   /* Harmonious 2-family typography */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -35,7 +35,11 @@
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
@@ -130,13 +134,44 @@
   animation-play-state: paused;
 }
 
+/* Subtle editorial AI/ML dot-matrix textures */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(41, 41, 41, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-dot-grid-dark {
+  background-image: radial-gradient(rgba(249, 243, 231, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes neural-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.neural-pulse {
+  animation: neural-pulse 2.6s ease-in-out infinite;
+}
+
+.neural-pulse-delay {
+  animation: neural-pulse 2.6s ease-in-out 1.1s infinite;
+}
+
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .neural-pulse,
+  .neural-pulse-delay {
     animation: none;
   }
 

@@ -48,7 +48,7 @@ export default function OpeningIntro({ onComplete }) {
       />
 
       <div className="relative flex flex-col items-center">
-        {/* Name */}
+        {/* Name only */}
         <motion.div
           className="overflow-hidden"
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 1 }}
@@ -56,7 +56,7 @@ export default function OpeningIntro({ onComplete }) {
           transition={{ duration: 0.4 }}
         >
           <motion.h1
-            className="font-display text-[2.25rem] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-[#F9F3E7] sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+            className="font-display text-[2.45rem] font-bold uppercase leading-[1.06] tracking-[0.02em] text-[#F9F3E7] sm:text-6xl md:text-7xl lg:text-[5.5rem]"
             initial={prefersReducedMotion ? { opacity: 0 } : { y: '105%' }}
             animate={prefersReducedMotion ? { opacity: 1 } : { y: '0%' }}
             transition={{
@@ -68,32 +68,6 @@ export default function OpeningIntro({ onComplete }) {
             <span className="text-[#7A5DC9]">.</span>
           </motion.h1>
         </motion.div>
-
-        {/* Purple rule */}
-        <motion.span
-          className="my-5 block h-[2px] w-16 bg-[#7A5DC9] sm:my-6 sm:w-20"
-          initial={prefersReducedMotion ? { opacity: 0 } : { scaleX: 0 }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { scaleX: 1 }}
-          transition={{
-            delay: prefersReducedMotion ? 0.1 : 0.42,
-            duration: 0.5,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        />
-
-        {/* Subtitle */}
-        <motion.p
-          className="font-display text-xs font-medium uppercase tracking-[0.28em] text-[#F9F3E7]/85 sm:text-sm sm:tracking-[0.34em]"
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: prefersReducedMotion ? 0.15 : 0.55,
-            duration: 0.55,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-        >
-          {siteMeta.role}
-        </motion.p>
       </div>
 
       {/* Minimal progress bar at bottom */}
