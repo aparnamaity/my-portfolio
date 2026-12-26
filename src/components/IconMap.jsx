@@ -7,6 +7,7 @@ import {
   Layers,
   Mail,
   MessageSquare,
+  PenLine,
   Wrench,
 } from 'lucide-react';
 
@@ -51,6 +52,7 @@ export function CategoryIcon({ name, className = 'h-5 w-5' }) {
     eye: Eye,
     layers: Layers,
     message: MessageSquare,
+    writing: PenLine,
     wrench: Wrench,
     email: Mail,
   };
@@ -59,52 +61,271 @@ export function CategoryIcon({ name, className = 'h-5 w-5' }) {
 }
 
 /**
- * Clean geometric graphic placeholder inspired directly by the tilted bauhaus
- * square card shown in the reference video hero.
+ * Editorial AI/ML centerpiece SVG: a 4-layer neural network diagram with
+ * subtle pulsing active synapses and a miniature training loss curve plot,
+ * strictly rendered in the portfolio's cream, black, and purple palette.
  */
 export function GeometricHeroGraphic() {
+  const inputNodes = [76, 114, 152];
+  const hidden1Nodes = [60, 96, 132, 168];
+  const hidden2Nodes = [60, 96, 132, 168];
+  const outputNodes = [96, 132];
+
+  const colX = {
+    in: 44,
+    h1: 112,
+    h2: 180,
+    out: 248,
+  };
+
+  const activeEdges = new Set([
+    '0-1', '1-2', '2-3',
+    'h-1-1', 'h-2-1', 'h-2-2', 'h-3-2',
+    'o-1-0', 'o-2-1', 'o-1-1',
+  ]);
+
   return (
     <svg
-      viewBox="0 0 240 240"
+      viewBox="0 0 292 292"
       className="h-full w-full"
-      aria-hidden="true"
+      role="img"
+      aria-label="Neural network architecture and training loss curve illustration"
       fill="none"
     >
-      <rect width="240" height="240" fill="#F9F3E7" />
-      {/* subtle dot grid */}
-      <circle cx="32" cy="32" r="2.5" fill="#292929" fillOpacity="0.22" />
-      <circle cx="56" cy="32" r="2.5" fill="#292929" fillOpacity="0.22" />
-      <circle cx="80" cy="32" r="2.5" fill="#292929" fillOpacity="0.22" />
-      <circle cx="32" cy="56" r="2.5" fill="#292929" fillOpacity="0.22" />
-      <circle cx="56" cy="56" r="2.5" fill="#7A5DC9" />
-      <circle cx="80" cy="56" r="2.5" fill="#292929" fillOpacity="0.22" />
+      <rect width="292" height="292" fill="#F9F3E7" />
 
-      {/* bold black arch / circle */}
-      <circle cx="148" cy="96" r="52" stroke="#171717" strokeWidth="2.5" />
-      <path d="M148 44 A52 52 0 0 1 200 96 L148 96 Z" fill="#7A5DC9" />
-      <circle cx="128" cy="116" r="14" fill="#171717" />
+      {/* Subtle coordinate dot grid */}
+      {[32, 64, 96, 128, 160, 192, 224, 256].map((x) =>
+        [44, 76, 108, 140, 172].map((y) => (
+          <circle
+            key={`${x}-${y}`}
+            cx={x}
+            cy={y}
+            r="1.15"
+            fill="#292929"
+            fillOpacity="0.14"
+          />
+        ))
+      )}
 
-      {/* crisp black rectangular block */}
-      <rect x="34" y="138" width="66" height="66" fill="#111111" />
-      <rect
-        x="48"
-        y="152"
-        width="38"
-        height="38"
-        stroke="#F9F3E7"
-        strokeWidth="2"
+      {/* Top metadata bar */}
+      <line x1="18" y1="30" x2="274" y2="30" stroke="#292929" strokeOpacity="0.2" strokeWidth="1" />
+      <text
+        x="18"
+        y="22"
+        fill="#171717"
+        fontSize="8"
+        fontWeight="700"
+        letterSpacing="1.6"
+        fontFamily="Space Grotesk, sans-serif"
+      >
+        NET: 3→4→4→2
+      </text>
+      <text
+        x="274"
+        y="22"
+        textAnchor="end"
+        fill="#7A5DC9"
+        fontSize="8"
+        fontWeight="700"
+        letterSpacing="1.6"
+        fontFamily="Space Grotesk, sans-serif"
+      >
+        INFERENCE
+      </text>
+
+      {/* Layer labels */}
+      {[
+        { x: colX.in, t: 'X' },
+        { x: colX.h1, t: 'H₁' },
+        { x: colX.h2, t: 'H₂' },
+        { x: colX.out, t: 'Ŷ' },
+      ].map((lbl) => (
+        <text
+          key={lbl.t}
+          x={lbl.x}
+          y="194"
+          textAnchor="middle"
+          fill="#1f2937"
+          fontSize="9"
+          fontWeight="700"
+          fontFamily="Space Grotesk, sans-serif"
+        >
+          {lbl.t}
+        </text>
+      ))}
+
+      {/* Edges: Input -> Hidden 1 */}
+      {inputNodes.map((y1, i) =>
+        hidden1Nodes.map((y2, j) => {
+          const isActive = activeEdges.has(`${i}-${j}`);
+          return (
+            <line
+              key={`in-h1-${i}-${j}`}
+              x1={colX.in}
+              y1={y1}
+              x2={colX.h1}
+              y2={y2}
+              stroke={isActive ? '#7A5DC9' : '#292929'}
+              strokeOpacity={isActive ? 0.9 : 0.16}
+              strokeWidth={isActive ? 1.8 : 1}
+              className={isActive ? 'neural-pulse' : undefined}
+            />
+          );
+        })
+      )}
+
+      {/* Edges: Hidden 1 -> Hidden 2 */}
+      {hidden1Nodes.map((y1, i) =>
+        hidden2Nodes.map((y2, j) => {
+          const isActive = activeEdges.has(`h-${i}-${j}`);
+          return (
+            <line
+              key={`h1-h2-${i}-${j}`}
+              x1={colX.h1}
+              y1={y1}
+              x2={colX.h2}
+              y2={y2}
+              stroke={isActive ? '#7A5DC9' : '#292929'}
+              strokeOpacity={isActive ? 0.92 : 0.16}
+              strokeWidth={isActive ? 1.8 : 1}
+              className={isActive ? 'neural-pulse-delay' : undefined}
+            />
+          );
+        })
+      )}
+
+      {/* Edges: Hidden 2 -> Output */}
+      {hidden2Nodes.map((y1, i) =>
+        outputNodes.map((y2, j) => {
+          const isActive = activeEdges.has(`o-${i}-${j}`);
+          return (
+            <line
+              key={`h2-out-${i}-${j}`}
+              x1={colX.h2}
+              y1={y1}
+              x2={colX.out}
+              y2={y2}
+              stroke={isActive ? '#7A5DC9' : '#292929'}
+              strokeOpacity={isActive ? 0.95 : 0.2}
+              strokeWidth={isActive ? 2 : 1}
+              className={isActive ? 'neural-pulse' : undefined}
+            />
+          );
+        })
+      )}
+
+      {/* Nodes */}
+      {inputNodes.map((y, i) => (
+        <g key={`in-${i}`}>
+          <circle cx={colX.in} cy={y} r="9" fill="#FFFFFF" stroke="#171717" strokeWidth="2" />
+          <circle cx={colX.in} cy={y} r="3" fill={i === 1 ? '#7A5DC9' : '#171717'} />
+        </g>
+      ))}
+      {hidden1Nodes.map((y, i) => (
+        <g key={`h1-${i}`}>
+          <circle
+            cx={colX.h1}
+            cy={y}
+            r="9"
+            fill={i === 1 || i === 2 ? '#7A5DC9' : '#FFFFFF'}
+            stroke="#171717"
+            strokeWidth="2"
+          />
+          {(i === 1 || i === 2) && (
+            <circle cx={colX.h1} cy={y} r="3" fill="#F9F3E7" className="neural-pulse" />
+          )}
+        </g>
+      ))}
+      {hidden2Nodes.map((y, i) => (
+        <g key={`h2-${i}`}>
+          <circle
+            cx={colX.h2}
+            cy={y}
+            r="9"
+            fill={i === 1 ? '#111111' : i === 2 ? '#7A5DC9' : '#FFFFFF'}
+            stroke="#171717"
+            strokeWidth="2"
+          />
+          {i === 2 && <circle cx={colX.h2} cy={y} r="3" fill="#F9F3E7" />}
+        </g>
+      ))}
+      {outputNodes.map((y, i) => (
+        <g key={`out-${i}`}>
+          <circle
+            cx={colX.out}
+            cy={y}
+            r="11"
+            fill={i === 0 ? '#7A5DC9' : '#FFFFFF'}
+            stroke="#111111"
+            strokeWidth="2.2"
+          />
+          <circle
+            cx={colX.out}
+            cy={y}
+            r="3.5"
+            fill={i === 0 ? '#FFFFFF' : '#111111'}
+            className={i === 0 ? 'neural-pulse-delay' : undefined}
+          />
+        </g>
+      ))}
+
+      {/* Miniature Loss Curve Card at bottom */}
+      <rect x="18" y="210" width="256" height="66" fill="#FFFFFF" stroke="#292929" strokeWidth="1.5" />
+      <line x1="34" y1="224" x2="34" y2="262" stroke="#171717" strokeWidth="1.4" />
+      <line x1="34" y1="262" x2="256" y2="262" stroke="#171717" strokeWidth="1.4" />
+      {/* faint grid */}
+      <line x1="34" y1="242" x2="256" y2="242" stroke="#292929" strokeOpacity="0.14" strokeDasharray="3 3" />
+      {/* Converging loss curve */}
+      <path
+        d="M 34 226 C 64 229, 86 248, 122 252 C 158 256, 198 258, 250 259"
+        stroke="#7A5DC9"
+        strokeWidth="2.4"
+        fill="none"
       />
-      <circle cx="67" cy="171" r="7" fill="#7A5DC9" />
+      {/* Area tint */}
+      <path
+        d="M 34 226 C 64 229, 86 248, 122 252 C 158 256, 198 258, 250 259 L 250 262 L 34 262 Z"
+        fill="#7A5DC9"
+        fillOpacity="0.12"
+      />
+      <circle cx="250" cy="259" r="3.5" fill="#111111" stroke="#F9F3E7" strokeWidth="1.2" />
 
-      {/* structural crosshairs and bars */}
-      <line x1="120" y1="158" x2="206" y2="158" stroke="#171717" strokeWidth="2.5" />
-      <rect x="120" y="174" width="52" height="12" fill="#7A5DC9" />
-      <rect x="180" y="174" width="26" height="12" stroke="#171717" strokeWidth="2" />
-      <line x1="120" y1="202" x2="188" y2="202" stroke="#77716B" strokeWidth="2" />
-
-      {/* tiny plus mark */}
-      <line x1="204" y1="28" x2="204" y2="42" stroke="#7A5DC9" strokeWidth="2.5" />
-      <line x1="197" y1="35" x2="211" y2="35" stroke="#7A5DC9" strokeWidth="2.5" />
+      <text
+        x="42"
+        y="223"
+        fill="#171717"
+        fontSize="7.5"
+        fontWeight="700"
+        letterSpacing="1.4"
+        fontFamily="Space Grotesk, sans-serif"
+      >
+        LOSS ↓
+      </text>
+      <text
+        x="252"
+        y="223"
+        textAnchor="end"
+        fill="#7A5DC9"
+        fontSize="7.5"
+        fontWeight="700"
+        letterSpacing="1.2"
+        fontFamily="Space Grotesk, sans-serif"
+      >
+        CONVERGED
+      </text>
+      <text
+        x="145"
+        y="272"
+        textAnchor="middle"
+        fill="#1f2937"
+        fontSize="6.5"
+        fontWeight="700"
+        letterSpacing="1.6"
+        fontFamily="Space Grotesk, sans-serif"
+      >
+        EPOCHS
+      </text>
     </svg>
   );
 }
