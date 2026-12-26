@@ -109,42 +109,6 @@ export const journeyEntries = [
     ],
     tags: ['CAMPUS AMBASSADOR', 'LEADERSHIP', 'COMMUNITY'],
   },
-  {
-    date: '[MONTH YYYY — PRESENT]',
-    title: 'B.Tech CSE (AIML) Student & Builder',
-    organization: 'Techno International New Town, Kolkata',
-    type: 'EDUCATION / BUILD',
-    shadow: 'black',
-    bullets: [
-      'Built and deployed full-stack web applications using Python, FastAPI, SQLAlchemy, SQLite, React, and Tailwind CSS.',
-      '[Add campus clubs, volunteering, labs, or technical events here.]',
-    ],
-    tags: ['PYTHON', 'FASTAPI', 'FULL-STACK'],
-  },
-  {
-    date: '[MONTH YYYY — MONTH YYYY]',
-    title: '[Hackathon / Technical Event Placeholder]',
-    organization: '[Event Host / Organizer Name]',
-    type: 'HACKATHON',
-    shadow: 'purple',
-    bullets: [
-      '[Outline the problem statement your team explored or built for.]',
-      '[Mention your role in the team, prototype built, or final takeaway.]',
-    ],
-    tags: ['[TAG 01]', '[TAG 02]'],
-  },
-  {
-    date: '[MONTH YYYY — MONTH YYYY]',
-    title: '[Experience / Community Role Placeholder]',
-    organization: '[Organization / Community Name]',
-    type: 'EXPERIENCE',
-    shadow: 'black',
-    bullets: [
-      '[Share responsibilities, workshops, or contributions from LinkedIn.]',
-      '[Highlight key learnings or collaborations.]',
-    ],
-    tags: ['[TAG 01]', '[TAG 02]'],
-  },
 ];
 
 /**
