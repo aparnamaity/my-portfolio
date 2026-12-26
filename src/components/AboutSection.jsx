@@ -15,7 +15,7 @@ export default function AboutSection() {
           headingLines={aboutContent.headingLines}
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid gap-12 md:gap-16 lg:grid-cols-12 lg:gap-24">
           {/* Editorial narrative */}
           <div className="space-y-6 lg:col-span-6">
             <Reveal>
@@ -26,7 +26,7 @@ export default function AboutSection() {
 
             {aboutContent.paragraphs.map((text, idx) => (
               <Reveal key={idx} delay={0.08 * (idx + 1)}>
-                <p className="text-sm leading-relaxed text-[#77716B] sm:text-base">
+                <p className="text-sm leading-relaxed text-[#1f2937] sm:text-base">
                   {text}
                 </p>
               </Reveal>
@@ -60,14 +60,14 @@ export default function AboutSection() {
             </Reveal>
 
             <Reveal delay={0.26}>
-              <p className="text-sm leading-relaxed text-[#77716B] sm:text-base">
+              <p className="text-sm leading-relaxed text-[#1f2937] sm:text-base">
                 {aboutContent.closing}
               </p>
             </Reveal>
           </div>
 
           {/* Signature staggered 2-photo editorial frames matching reference video */}
-          <div className="grid grid-cols-2 items-start gap-5 sm:gap-7 lg:col-span-6 lg:pt-2">
+          <div className="bg-dot-grid grid grid-cols-2 items-start gap-5 p-2 sm:gap-7 sm:p-3 lg:col-span-6 lg:pt-2">
             {siteMeta.aboutImages.map((img, idx) => (
               <Reveal
                 key={img.label}
@@ -80,7 +80,7 @@ export default function AboutSection() {
                       <img
                         src={img.src}
                         alt={img.alt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
@@ -90,7 +90,7 @@ export default function AboutSection() {
                         <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#171717]">
                           {img.label}
                         </span>
-                        <span className="mt-1 text-[10px] text-[#77716B]">
+                        <span className="mt-1 text-[10px] text-[#1f2937]">
                           {img.hint}
                         </span>
                       </div>

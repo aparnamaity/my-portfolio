@@ -40,7 +40,7 @@ export default function JourneySection() {
                     <span className="font-display text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5DC9]">
                       {entry.date}
                     </span>
-                    <span className="border border-[#292929]/30 bg-[#FFFFFF] px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-[0.16em] text-[#77716B]">
+                    <span className="border border-[#292929]/30 bg-[#FFFFFF] px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-[0.16em] text-[#1f2937]">
                       {entry.type}
                     </span>
                   </div>
@@ -56,7 +56,7 @@ export default function JourneySection() {
                     <h3 className="font-display text-lg font-bold leading-tight text-[#171717] sm:text-xl">
                       {entry.title}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#77716B] sm:text-sm">
+                    <p className="mt-1 text-xs font-medium text-[#1f2937] sm:text-sm">
                       {entry.organization}
                     </p>
 
@@ -64,7 +64,7 @@ export default function JourneySection() {
                       {entry.bullets.map((bullet, bIdx) => (
                         <li
                           key={bIdx}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#77716B]"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1f2937]"
                         >
                           <span
                             className="mt-[2px] font-display text-sm font-bold text-[#7A5DC9]"
@@ -116,17 +116,27 @@ export default function JourneySection() {
                     <h3 className="font-display text-lg font-bold leading-snug text-[#171717] sm:text-xl">
                       {edu.degree}
                     </h3>
-                    <p className="mt-2 text-sm text-[#77716B]">{edu.institution}</p>
+                    <p className="mt-2 text-sm text-[#1f2937]">{edu.institution}</p>
 
-                    <div className="mt-5 inline-flex w-fit border border-[#7A5DC9] bg-[#F3EBDD]/70 px-3 py-1.5">
-                      <span className="font-display text-xs font-bold text-[#7A5DC9]">
-                        {edu.highlight}
-                      </span>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {(Array.isArray(edu.highlight)
+                        ? edu.highlight
+                        : [edu.highlight]
+                      ).map((item) => (
+                        <div
+                          key={item}
+                          className="inline-flex w-fit border border-[#7A5DC9] bg-[#F3EBDD]/70 px-3 py-1.5"
+                        >
+                          <span className="font-display text-xs font-bold text-[#7A5DC9]">
+                            {item}
+                          </span>
+                        </div>
+                      ))}
                     </div>
 
                     {edu.coursework.length > 0 && (
                       <div className="mt-6 border-t border-[#292929]/15 pt-5">
-                        <p className="mb-3 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#77716B]">
+                        <p className="mb-3 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#1f2937]">
                           RELEVANT COURSEWORK
                         </p>
                         <div className="flex flex-wrap gap-2">
