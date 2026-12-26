@@ -10,8 +10,8 @@ export default function JourneySection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
-          eyebrow="JOURNEY & EXPERIENCE"
-          headingLines={["WHERE I'VE", 'BUILT.']}
+          eyebrow="JOURNEY"
+          headingLines={['EXPERIENCE.']}
         />
 
         {/* Vertical Timeline Rail matching reference video */}
