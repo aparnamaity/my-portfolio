@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowUp,
+  ArrowUpRight,
   Check,
+  Copy,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
 import {
@@ -23,18 +25,94 @@ export default function ContactFooter() {
     email: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [copied, setCopied] = useState(false);
+  const [istTime, setIstTime] = useState('');
   const prefersReducedMotion = useReducedMotion();
 
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        setIstTime(formatted.toUpperCase());
+      } catch {
+        setIstTime('');
+      }
+    };
+    updateClock();
+    const id = window.setInterval(updateClock, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
   const handleChange = (e) => {
-    setSubmitted(false);
+    if (status !== 'idle') setStatus('idle');
     setFormState((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const gmailComposeUrl = () => {
+    const su = encodeURIComponent(
+      formState.name.trim()
+        ? `Portfolio Inquiry from ${formState.name.trim()}`
+        : 'Portfolio Inquiry'
+    );
+    const body = encodeURIComponent(
+      [
+        formState.name.trim() ? `Name: ${formState.name.trim()}` : '',
+        formState.email.trim() ? `Email: ${formState.email.trim()}` : '',
+        formState.message.trim() ? `\n${formState.message.trim()}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n')
+    );
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactContent.email)}&su=${su}&body=${body}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormState({ name: '', email: '', message: '' });
+    setStatus('sending');
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${contactContent.email}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: formState.name.trim(),
+            email: formState.email.trim(),
+            message: formState.message.trim(),
+            _subject: `Portfolio Inquiry from ${formState.name.trim()}`,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setStatus('success');
+      setFormState({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactContent.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const scrollToTop = () => {
@@ -49,7 +127,7 @@ export default function ContactFooter() {
   return (
     <div className="bg-[#111111] text-[#F9F3E7]">
       {/* CONTACT SECTION */}
-      <section id="contact" className="py-20 sm:py-24 lg:py-28">
+      <section id="contact" className="bg-dot-grid-dark py-20 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
           <Reveal>
             <div className="mb-4 flex items-center gap-3">
@@ -59,13 +137,29 @@ export default function ContactFooter() {
               </span>
             </div>
 
-            <h2 className="max-w-2xl font-display text-[2.45rem] font-bold leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.25rem]">
+            <h2 className="max-w-2xl font-display text-[2.35rem] font-bold leading-[1.08] tracking-[0.005em] text-white sm:text-6xl lg:text-[4.15rem]">
               {contactContent.heading}
             </h2>
 
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#A19B94] sm:text-base">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#E5E0D8] sm:text-base">
               {contactContent.subtitle}
             </p>
+
+            {/* Live Kolkata IST status strip */}
+            <div className="mt-6 inline-flex flex-wrap items-center gap-3 border border-[#292929] bg-[#191919] px-4 py-2">
+              <span
+                className="neural-pulse inline-block h-2 w-2 rounded-full bg-[#7A5DC9]"
+                aria-hidden="true"
+              />
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#E5E0D8]">
+                OPEN TO COLLABORATION
+              </span>
+              {istTime && (
+                <span className="border-l border-[#333333] pl-3 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4CFC7] tabular-nums">
+                  KOLKATA &middot; {istTime} IST
+                </span>
+              )}
+            </div>
           </Reveal>
 
           <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -75,7 +169,7 @@ export default function ContactFooter() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#A19B94]"
+                    className="mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5E0D8]"
                   >
                     YOUR NAME
                   </label>
@@ -87,14 +181,14 @@ export default function ContactFooter() {
                     value={formState.name}
                     onChange={handleChange}
                     placeholder="Enter your name"
-                    className="w-full border-b border-[#333333] bg-transparent pb-3 text-sm text-white placeholder-[#5B5650] transition-colors focus:border-[#7A5DC9] focus:outline-none sm:text-base"
+                    className="w-full border-b border-[#333333] bg-transparent pb-3 text-sm text-white placeholder-[#9C9690] transition-colors focus:border-[#7A5DC9] focus:outline-none sm:text-base"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#A19B94]"
+                    className="mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5E0D8]"
                   >
                     YOUR EMAIL
                   </label>
@@ -106,14 +200,14 @@ export default function ContactFooter() {
                     value={formState.email}
                     onChange={handleChange}
                     placeholder="Enter your email"
-                    className="w-full border-b border-[#333333] bg-transparent pb-3 text-sm text-white placeholder-[#5B5650] transition-colors focus:border-[#7A5DC9] focus:outline-none sm:text-base"
+                    className="w-full border-b border-[#333333] bg-transparent pb-3 text-sm text-white placeholder-[#9C9690] transition-colors focus:border-[#7A5DC9] focus:outline-none sm:text-base"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#A19B94]"
+                    className="mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5E0D8]"
                   >
                     MESSAGE
                   </label>
@@ -125,26 +219,48 @@ export default function ContactFooter() {
                     value={formState.message}
                     onChange={handleChange}
                     placeholder="Tell me about your project or idea..."
-                    className="w-full resize-none border-b border-[#333333] bg-transparent pb-3 text-sm text-white placeholder-[#5B5650] transition-colors focus:border-[#7A5DC9] focus:outline-none sm:text-base"
+                    className="w-full resize-none border-b border-[#333333] bg-transparent pb-3 text-sm text-white placeholder-[#9C9690] transition-colors focus:border-[#7A5DC9] focus:outline-none sm:text-base"
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-2.5 bg-[#7A5DC9] px-7 py-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[4px_4px_0px_rgba(249,243,231,0.18)] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#5E43AA] active:translate-x-0.5 active:translate-y-0.5"
+                    disabled={status === 'sending'}
+                    className="inline-flex cursor-pointer items-center gap-2.5 bg-[#7A5DC9] px-7 py-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[4px_4px_0px_rgba(249,243,231,0.18)] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#5E43AA] active:translate-x-0.5 active:translate-y-0.5 disabled:cursor-wait disabled:opacity-75"
                   >
-                    SEND MESSAGE
+                    {status === 'sending' ? 'SENDING...' : 'SEND MESSAGE'}
                     <Send className="h-3.5 w-3.5" strokeWidth={2} />
                   </button>
 
-                  {submitted && (
-                    <span className="inline-flex items-center gap-2 text-xs font-medium text-[#7A5DC9]">
-                      <Check className="h-4 w-4" strokeWidth={2.5} />
-                      Form preview only — connect email/service later.
-                    </span>
-                  )}
+                  <a
+                    href={gmailComposeUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border border-[#333333] bg-[#191919] px-5 py-4 font-display text-xs font-bold uppercase tracking-[0.16em] text-[#F9F3E7] transition-colors hover:border-[#7A5DC9] hover:text-[#7A5DC9]"
+                  >
+                    OPEN IN GMAIL
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+                  </a>
                 </div>
+
+                {status === 'success' && (
+                  <p className="inline-flex items-start gap-2 text-xs font-medium text-[#E5E0D8]">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5DC9]" strokeWidth={2.5} />
+                    <span>
+                      Message sent to {contactContent.email}. (First submission? Check your Gmail inbox once to click FormSubmit&apos;s activation link.)
+                    </span>
+                  </p>
+                )}
+
+                {status === 'error' && (
+                  <p className="inline-flex items-start gap-2 text-xs font-medium text-[#E5E0D8]">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5DC9]" strokeWidth={2.2} />
+                    <span>
+                      Could not send automatically right now. Please click &ldquo;Open in Gmail&rdquo; or email {contactContent.email} directly.
+                    </span>
+                  </p>
+                )}
               </form>
             </Reveal>
 
@@ -156,7 +272,7 @@ export default function ContactFooter() {
                     <Mail className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <div>
-                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#77716B]">
+                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4CFC7]">
                       EMAIL
                     </p>
                     <a
@@ -165,20 +281,23 @@ export default function ContactFooter() {
                     >
                       {contactContent.email}
                     </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#292929] bg-[#191919] text-[#F9F3E7]">
-                    <Phone className="h-4 w-4" strokeWidth={1.75} />
-                  </div>
-                  <div>
-                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#77716B]">
-                      PHONE
-                    </p>
-                    <p className="mt-1 text-sm text-white sm:text-base">
-                      {contactContent.phone}
-                    </p>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="mt-2 inline-flex cursor-pointer items-center gap-1.5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4CFC7] transition-colors hover:text-[#7A5DC9]"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#7A5DC9]" strokeWidth={2.5} />
+                          COPIED
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" strokeWidth={2} />
+                          COPY EMAIL
+                        </>
+                      )}
+                    </button>
                   </div>
                 </div>
 
@@ -187,7 +306,7 @@ export default function ContactFooter() {
                     <MapPin className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <div>
-                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#77716B]">
+                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4CFC7]">
                       LOCATION
                     </p>
                     <p className="mt-1 text-sm text-white sm:text-base">
@@ -206,7 +325,7 @@ export default function ContactFooter() {
                     target={social.key === 'email' ? undefined : '_blank'}
                     rel={social.key === 'email' ? undefined : 'noreferrer'}
                     aria-label={social.label}
-                    className="flex h-11 w-11 items-center justify-center border border-[#292929] bg-[#141414] text-white transition-colors hover:border-[#7A5DC9] hover:text-[#7A5DC9]"
+                    className="flex h-11 w-11 items-center justify-center border border-[#292929] bg-[#171717] text-white transition-colors hover:border-[#7A5DC9] hover:text-[#7A5DC9]"
                   >
                     <SocialIcon name={social.key} className="h-4 w-4" />
                   </a>
@@ -227,7 +346,7 @@ export default function ContactFooter() {
           <div className="marquee-track flex items-center">
             {repeatedMarquee.map((item, idx) => (
               <div key={`${item}-${idx}`} className="flex items-center">
-                <span className="font-display text-lg font-bold uppercase tracking-[0.14em] text-[#3F3B37] sm:text-2xl">
+                <span className="font-display text-lg font-bold uppercase tracking-[0.14em] text-[#6E6862] sm:text-2xl">
                   {item}
                 </span>
                 <span className="mx-6 inline-block h-2 w-2 rounded-full bg-[#7A5DC9] sm:mx-8" />
@@ -238,7 +357,7 @@ export default function ContactFooter() {
 
         {/* Bottom Copyright & Back to Top */}
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-center sm:flex-row sm:px-8 sm:py-9 lg:px-10">
-          <p className="text-xs text-[#77716B]">
+          <p className="text-xs text-[#D4CFC7]">
             &copy; {siteMeta.year}{' '}
             <span className="font-medium text-[#7A5DC9]">
               {siteMeta.copyrightName}
@@ -249,7 +368,7 @@ export default function ContactFooter() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex cursor-pointer items-center gap-1.5 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#A19B94] transition-colors hover:text-[#7A5DC9]"
+            className="inline-flex cursor-pointer items-center gap-1.5 font-display text-[10px] font-bold uppercase tracking-[0.22em] text-[#E5E0D8] transition-colors hover:text-[#7A5DC9]"
           >
             BACK TO TOP
             <ArrowUp className="h-3.5 w-3.5" strokeWidth={2.2} />

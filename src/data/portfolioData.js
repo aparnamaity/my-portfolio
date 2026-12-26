@@ -22,22 +22,22 @@ export const siteMeta = {
   copyrightName: 'Aparna Maity',
   heroIntro:
     'B.Tech CSE (AIML) student at Techno International New Town, Kolkata, who enjoys building software with Python and FastAPI—focused on clean backend architectures, responsive interfaces, and practical developer tools.',
-  resumeUrl: '#resume-placeholder',
+  //resumeUrl: '#resume-placeholder',
   profileImage: null, // e.g., '/images/profile.jpg'
   profileImageAlt: 'Aparna Maity portrait photograph',
   aboutImages: [
     {
-      src: null, // e.g., '/images/about-1.jpg'
-      alt: 'Aparna Maity photo placeholder 01',
+      src: '/images/about-1.jpg',
+      alt: 'Aparna Maity photo 01',
       label: 'PHOTO 01',
       hint: 'Add /public/images/about-1.jpg',
     },
-    {
-      src: null, // e.g., '/images/about-2.jpg'
-      alt: 'Aparna Maity photo placeholder 02',
-      label: 'PHOTO 02',
-      hint: 'Add /public/images/about-2.jpg',
-    },
+    // {
+    //   src: '/images/about-2.jpg',
+    //   alt: 'Aparna Maity photo 02',
+    //   label: 'PHOTO 02',
+    //   hint: 'Add /public/images/about-2.jpg',
+    // },
   ],
 };
 
@@ -62,14 +62,13 @@ export const socialLinks = [
 ];
 
 /**
- * Hero stat strip (horizontal bordered rows directly under hero CTAs).
- * Uses verified public GitHub counts; update CGPA whenever ready.
+ * Hero editorial focus strip directly under the hero section.
  */
 export const heroStats = [
-  { value: '3', label: 'DEPLOYED APPS' },
-  { value: '8', label: 'PUBLIC REPOS' },
-  { value: 'AIML', label: 'B.TECH CSE TRACK' },
-  { value: '[X.X]', label: 'CGPA [UPDATE]' },
+  { value: '01', label: 'PYTHON & FASTAPI', subtitle: 'REST APIs · Uvicorn · Pydantic v2' },
+  { value: '02', label: 'AI / ML EXPLORER', subtitle: 'Prompt Engineering · NumPy' },
+  { value: '03', label: 'CORE STACK & DATA', subtitle: 'C · HTML · CSS · SQLAlchemy · SQLite' },
+  { value: '04', label: 'SHIP & COLLAB', subtitle: 'Git · GitHub · Vercel · Render' },
 ];
 
 export const aboutContent = {
@@ -77,17 +76,16 @@ export const aboutContent = {
   headingLines: ['WHO', 'I AM.'],
   lead: 'I am a B.Tech CSE (AIML) student at Techno International New Town who loves building software with Python and FastAPI.',
   paragraphs: [
-    'Based in Kolkata, India, I focus on crafting clean backend architectures, responsive user interfaces, and aesthetic developer tools. So far I have built and deployed three full-stack web applications—Evently, PennyPetal, and ClubHub.',
-    '[Add more about your journey — e.g., what sparked your interest in AI/ML, favorite topics you are exploring right now, and communities or clubs you participate in.]',
+    "I'm a first-year CSE (AI & ML) student passionate about software development and exploring the world of AI. Currently, I'm building my development skills, learning modern frameworks, and exploring prompt engineering. My long-term interests lie in Machine Learning, Generative AI, LLMs, and RAG. I enjoy learning by building projects, experimenting with new technologies, and turning ideas into practical solutions.",
   ],
   quote:
-    '[Pull quote placeholder — Add a short line that captures your mindset or learning philosophy.]',
+    'per aspera ad astra.',
   closing:
     'Open to collaborations, hackathons, discussions, and learning opportunities in AI/ML, Python backend development, and full-stack engineering.',
   educationSummary: [
     { label: 'DEGREE', value: 'B.Tech CSE (AIML)' },
     { label: 'INSTITUTION', value: 'Techno International New Town' },
-    { label: 'GRADUATION', value: '[Expected Year]' },
+    { label: 'GRADUATION', value: '2030' },
   ],
 };
 
@@ -97,14 +95,14 @@ export const aboutContent = {
  */
 export const journeyEntries = [
   {
-    date: '2026 – 2027',
+    date: "Dec'26 – Present",
     title: 'Campus Ambassador',
     organization: "Techkriti'27 – IIT Kanpur",
     type: 'CAMPUS AMBASSADOR',
     shadow: 'purple',
     bullets: [
       "Selected as a Campus Ambassador for Techkriti'27, the annual technical and entrepreneurial festival organized by IIT Kanpur.",
-      'Secured Rank #15 among 3,000+ Campus Ambassadors/students.',
+      'Secured Rank #15 among 3,000+ Campus Ambassadors.',
       "Representing Techkriti'27 at the campus level and promoting its events, competitions, workshops and initiatives.",
     ],
     tags: ['CAMPUS AMBASSADOR', 'LEADERSHIP', 'COMMUNITY'],
@@ -115,24 +113,32 @@ export const journeyEntries = [
  * Education cards displayed with solid black year header bar.
  */
 export const educationEntries = [
+  // {
+  //   period: '[2026 — 2030]',
+  //   degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
+  //   institution: 'Techno International New Town, Kolkata, West Bengal',
+  //   highlight: ['CGPA: [Update CGPA]'],
+  //   coursework: [
+  //     '[COURSEWORK 01]',
+  //     '[COURSEWORK 02]',
+  //     '[COURSEWORK 03]',
+  //     '[COURSEWORK 04]',
+  //   ],
+  // },
   {
-    period: '[20XX — 20XX]',
-    degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
-    institution: 'Techno International New Town, Kolkata, West Bengal',
-    highlight: 'CGPA: [Update CGPA]',
-    coursework: [
-      '[COURSEWORK 01]',
-      '[COURSEWORK 02]',
-      '[COURSEWORK 03]',
-      '[COURSEWORK 04]',
-    ],
+    period: "[Mar'24 — Feb'26]",
+    degree: '[Higher Secondary (Class XII) ]',
+    institution: '[Bidhannagar Government High School, Kolkata, West Bengal]',
+    highlight: ['Percentage: 89%', 'Mathematics: 92', 'Physics: 88'],
+    coursework: ["Maintained a strong academic record, especially in Mathematics, Physics."],
   },
   {
-    period: '[20XX]',
-    degree: '[Higher Secondary (Class XII) Placeholder]',
-    institution: '[School Name, City, State]',
-    highlight: 'Score: [Update Score]',
-    coursework: [],
+    period: "[Jan'19 — Feb'24]",
+    degree: '[Madhyamik (Class X) ]',
+    institution: '[Laban Hrad Vidyapith For Girls, Kolkata, West Bengal]',
+    highlight: ['Percentage: 87%'],
+    coursework: ['Achieved 1st rank in Madhyamik in school - Honoured by The Times of India',
+      'Maintained a strong academic record, especially in Mathematics, Physics.'],
   },
 ];
 
@@ -151,7 +157,7 @@ export const projects = [
     solution:
       'Built an installable React + Vite + FastAPI + SQLAlchemy platform with dynamic venue seat maps, 15-minute atomic seat holds, scannable QR passes, and strict API role isolation.',
     tags: ['REACT', 'VITE', 'TAILWIND CSS', 'FASTAPI', 'PYTHON', 'SQLALCHEMY', 'PWA'],
-    image: null, // e.g., '/images/evently.jpg'
+    image: '/images/evently.jpg',
     liveUrl: 'https://evently-frontend-vert.vercel.app',
     githubUrl: 'https://github.com/aparnamaity/evently',
     status: 'LIVE',
@@ -167,7 +173,7 @@ export const projects = [
     solution:
       'Built a FastAPI + SQLite3 + Pydantic v2 backend paired with an interactive Chart.js dashboard, automated multi-tiered budget alerts, dual light/dark themes, and PWA support.',
     tags: ['PYTHON', 'FASTAPI', 'SQLITE', 'PYDANTIC V2', 'CHART.JS', 'JAVASCRIPT'],
-    image: null, // e.g., '/images/pennypetal.jpg'
+    image: '/images/pennypetal.jpg',
     liveUrl: 'https://pennypetal.onrender.com',
     githubUrl: 'https://github.com/aparnamaity/PennyPetal',
     status: 'LIVE',
@@ -183,7 +189,7 @@ export const projects = [
     solution:
       'Engineered a FastAPI + SQLAlchemy platform with bcrypt/JWT authentication, duplicate-safe club approval workflows, Swagger API docs, and a responsive multi-theme frontend.',
     tags: ['PYTHON', 'FASTAPI', 'SQLALCHEMY', 'SQLITE', 'JWT', 'JAVASCRIPT'],
-    image: null, // e.g., '/images/clubhub.jpg'
+    image: '/images/clubhub.jpg',
     liveUrl: 'https://club-hub-inky.vercel.app/',
     githubUrl: 'https://github.com/aparnamaity/club-hub',
     status: 'LIVE',
@@ -195,12 +201,23 @@ export const projects = [
  * Focus Area tiles ("INTELLIGENCE STACK.") — verified domains + editable ML placeholders.
  */
 export const intelligenceFocus = [
-  { icon: 'code', label: 'PYTHON & APIS' },
-  { icon: 'layers', label: 'FULL-STACK WEB' },
-  { icon: 'database', label: 'SQL & DATABASES' },
-  { icon: 'brain', label: 'AI / ML TRACK' },
-  { icon: 'cpu', label: '[ML FOCUS 01]' },
-  { icon: 'eye', label: '[ML FOCUS 02]' },
+  {
+    icon: 'writing',
+    label: 'PROMPT ENGINEERING',
+    description:
+      'Crafting structured prompts and system instructions for accurate, reliable LLM outputs.',
+  },
+  {
+    icon: 'code',
+    label: 'NUMPY',
+    description:
+      'Fast numerical computing and multi-dimensional array manipulation for ML workflows.',
+  },
+  // { icon: 'layers', label: 'FULL-STACK WEB' },
+  // { icon: 'database', label: 'SQL & DATABASES' },
+  // { icon: 'brain', label: 'AI / ML TRACK' },
+  // { icon: 'cpu', label: '[ML FOCUS 01]' },
+  // { icon: 'eye', label: '[ML FOCUS 02]' },
 ];
 
 /**
@@ -211,19 +228,19 @@ export const skillCategories = [
     title: 'PROGRAMMING LANGUAGES',
     icon: 'code',
     shadow: 'black',
-    items: ['Python', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'SQL'],
+    items: ['Python', 'C', 'HTML', 'CSS'],
   },
   {
     title: 'FRAMEWORKS & LIBRARIES',
     icon: 'layers',
     shadow: 'purple',
-    items: ['FastAPI', 'React', 'Vite', 'Tailwind CSS', 'SQLAlchemy', 'Pydantic v2', 'Chart.js'],
+    items: ['FastAPI', 'SQLAlchemy', 'Pydantic v2'],
   },
   {
-    title: 'AI / ML & BACKEND',
+    title: 'BACKEND',
     icon: 'brain',
     shadow: 'black',
-    items: ['REST APIs', 'Uvicorn', 'JWT & bcrypt Auth', 'PWA', '[Add ML Libraries]'],
+    items: ['REST APIs', 'Uvicorn', 'JWT & bcrypt Auth'],
   },
   {
     title: 'DEVELOPER TOOLS',
@@ -244,86 +261,128 @@ export const achievementsIntro = {
 };
 
 export const achievementCards = [
-  {
-    kind: 'SHIPPED',
-    date: '2026',
-    title: 'Deployed 3 Full-Stack Web Apps',
-    issuer: 'GitHub (@aparnamaity)',
-    description:
-      'Designed, built, and deployed Evently, PennyPetal, and ClubHub with Python/FastAPI backends live on Vercel and Render.',
-    link: 'https://github.com/aparnamaity',
-  },
-  {
-    kind: 'HACKATHON',
-    date: '[YEAR]',
-    title: '[Hackathon Participation / Highlight Placeholder]',
-    issuer: '[Event / Organizer Name]',
-    description:
-      '[Short placeholder — share your LinkedIn hackathon experience, team role, or key learning here.]',
-    link: null,
-  },
+  // {
+  //   kind: 'SHIPPED',
+  //   date: '2026',
+  //   title: 'Deployed 3 Full-Stack Web Apps',
+  //   issuer: 'GitHub (@aparnamaity)',
+  //   description:
+  //     'Designed, built, and deployed Evently, PennyPetal, and ClubHub with Python/FastAPI backends live on Vercel and Render.',
+  //   link: 'https://github.com/aparnamaity',
+  // },
+  // {
+  //   kind: 'HACKATHON',
+  //   date: '[YEAR]',
+  //   title: '[Hackathon Participation / Highlight Placeholder]',
+  //   issuer: '[Event / Organizer Name]',
+  //   description:
+  //     '[Short placeholder — share your LinkedIn hackathon experience, team role, or key learning here.]',
+  //   link: null,
+  // },
   {
     kind: 'RECOGNITION',
-    date: '[YEAR]',
-    title: '[Award / Milestone Title Placeholder]',
-    issuer: '[Institution / Organization Name]',
+    date: '2026',
+    title: 'Winner at GDG NSEC DOOMSNIGHT ML SPRINT 2026',
+    issuer: 'Google Developer Group (GDG) On Campus, NSEC',
     description:
-      '[Short placeholder — add any academic, club, or community recognition you would like featured.]',
-    link: null,
+      'Won the Machine Learning project showcasing competition as Team 1CPA, featuring hands-on ML challenges, project development, and final project presentations.',
+    //link: null,
   },
 ];
 
 /**
- * Certificates section: dedicated cards for courses, workshops & credentials.
- * Drop certificate images into `/public/images/` and set `image` to e.g. '/images/cert-1.jpg'.
+ * Learning & Credentials section:
+ * - `featuredCredentials`: competition wins & major recognitions.
+ * - `certificates`: compact participation & course credentials linked to PDFs in `/public/certificates/`.
+ *   To add more certificates later, copy the file into `/public/certificates/` and append an object here.
  */
 export const certificatesIntro = {
   eyebrow: 'CERTIFICATES',
   headingLines: ['LEARNING', '& CREDENTIALS.'],
   subtitle:
-    '[Share your certificates from LinkedIn or drop images in /public/images/ to showcase verified courses, workshops, and credentials here.]',
+    'Selected recognitions and verified participation certificates. Open any credential directly to inspect the original document.',
 };
+
+//export const featuredCredentials = [
+//   {
+//     id: 'doomsnight-ml-sprint-2026',
+//     badge: 'WINNER',
+//     date: '2026',
+//     title: 'Winner at GDG NSEC DOOMSNIGHT ML SPRINT 2026',
+//     issuer: 'Google Developer Group (GDG) On Campus, NSEC',
+//     description:
+//       'Won the Machine Learning project showcasing competition as Team 1CPA, featuring hands-on ML challenges, project development, and final project presentations.',
+//     file: null, // Add PDF/image path under /public/certificates/ when available
+//   },
+// ];
 
 export const certificates = [
   {
+    id: 'techkriti-27-ca',
     index: '01',
-    date: '[MONTH YYYY]',
-    title: '[Certificate Title 01 Placeholder]',
-    issuer: '[Issuing Platform / Institution]',
-    image: null, // e.g., '/images/cert-1.jpg'
-    credentialId: '[ID Placeholder]',
-    skills: ['[TOPIC 01]', '[TOPIC 02]'],
-    credentialUrl: null,
-    shadow: 'black',
+    date: 'DECEMBER 2026',
+    title: "Techkriti'27 Campus Ambassador Program",
+    issuer: 'IIT Kanpur',
+    description:
+      "Campus Ambassador Program of Techkriti'27, the annual technical and entrepreneurial festival of IIT Kanpur.",
+    credentialId: null,
+    file: '/certificates/techkriti-27-campus-ambassador.pdf',
   },
   {
+    id: 'launchx-esummit-26',
     index: '02',
-    date: '[MONTH YYYY]',
-    title: '[Certificate Title 02 Placeholder]',
-    issuer: '[Issuing Platform / Institution]',
-    image: null, // e.g., '/images/cert-2.jpg'
-    credentialId: '[ID Placeholder]',
-    skills: ['[TOPIC 01]', '[TOPIC 02]'],
-    credentialUrl: null,
-    shadow: 'purple',
+    date: 'DECEMBER 2026',
+    title: "LaunchX – E-Summit'26",
+    issuer: 'Unstop, Jadavpur University',
+    description:
+      "Participated in LaunchX of E-Summit'26 organized by Jadavpur University, Kolkata, as Team 1CPA.",
+    credentialId: null,
+    file: '/certificates/launchx-esummit-26.pdf',
   },
   {
+    id: 'kolkata-tech-workshop-kshitij',
     index: '03',
-    date: '[MONTH YYYY]',
-    title: '[Certificate Title 03 Placeholder]',
-    issuer: '[Issuing Platform / Institution]',
-    image: null, // e.g., '/images/cert-3.jpg'
-    credentialId: '[ID Placeholder]',
-    skills: ['[TOPIC 01]', '[TOPIC 02]'],
-    credentialUrl: null,
-    shadow: 'black',
+    date: 'November 2026',
+    title: 'Kolkata Tech Workshop',
+    issuer: 'Kshitij, IIT Kharagpur',
+    description:
+      'Attended the Kolkata Tech Workshop organized by Kshitij, the techno-management fest of IIT Kharagpur.',
+    credentialId: null,
+    file: '/certificates/kolkata-tech-workshop-kshitij.pdf',
+  },
+  {
+    id: 'codesphere-v2',
+    index: '04',
+    date: 'October 2026',
+    title: 'Codesphere V2.0',
+    issuer: 'TINT ACM Student Chapter',
+    description:
+      'GitHub Workshop and Coding Competition in association with IIC TINT at Techno International New Town.',
+    credentialId: 'ACMCDSH26/099/047/E',
+    file: '/certificates/codesphere-v2.pdf',
+  },
+  {
+    id: 'game-on-imagine-the-impossible',
+    index: '05',
+    date: 'November 2026',
+    title: 'Game On: Imagine the Impossible',
+    issuer: 'Google Student Ambassadors (India)',
+    description:
+      'Product Trial under the Google Student Ambassador Program 2026 creating an original game concept using Gemini and Nano Banana.',
+    credentialId: null,
+    file: '/certificates/game-on-imagine-the-impossible.pdf',
   },
 ];
 
 export const codingProfiles = [
-  { label: 'GitHub', href: 'https://github.com/aparnamaity' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aparna-maity-693963432' },
-  { label: '[LeetCode / Other]', href: '#' },
+  {
+    label: 'Instagram Post 01',
+    href: 'https://www.instagram.com/p/DhKSqKuK7Lt/?dmpr=MWdkcGdkM3JncjJjdg==',
+  },
+  {
+    label: 'Instagram Post 02',
+    href: 'https://www.instagram.com/p/DhXrlKpqcxB/?avpt=MXZjMjZ0dXJtYmRrdQ==',
+  },
 ];
 
 export const contactContent = {
@@ -332,13 +391,13 @@ export const contactContent = {
   subtitle:
     'Feel free to reach out for collaborations, hackathons, discussions, or just to say hi!',
   email: 'aparnamaity2609@gmail.com',
-  phone: '+91 [Phone Placeholder]',
   location: 'Kolkata, West Bengal, India',
 };
 
 export const marqueeItems = [
   'APARNA MAITY',
-  'ASPIRING AI/ML ENGINEER',
+  'AI & MACHINE LEARNING',
+  'NEURAL NETWORKS',
   'PYTHON & FASTAPI',
   'FULL-STACK BUILDER',
   'KOLKATA, INDIA',
