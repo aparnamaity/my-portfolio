@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  /* Exact required palette */
+  --color-cream: #F9F3E7;
+  --color-cream-dark: #F3EBDD;
+  --color-purple: #7A5DC9;
+  --color-purple-dark: #5E43AA;
+  --color-ink: #171717;
+  --color-obsidian: #111111;
+  --color-card: #FFFFFF;
+  --color-border-dark: #292929;
+  --color-muted: #77716B;
+
+  /* Harmonious 2-family typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F9F3E7;
+    color: #171717;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F9F3E7;
+    color: #171717;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: #7A5DC9;
+    color: #FFFFFF;
+  }
+}
+
+/* Signature hard brutalist-editorial offset shadows */
+.shadow-hard-black {
+  box-shadow: 6px 6px 0px #111111;
+}
+
+.shadow-hard-black-sm {
+  box-shadow: 4px 4px 0px #111111;
+}
+
+.shadow-hard-black-lg {
+  box-shadow: 8px 8px 0px #111111;
+}
+
+.shadow-hard-purple {
+  box-shadow: 6px 6px 0px #7A5DC9;
+}
+
+.shadow-hard-purple-sm {
+  box-shadow: 4px 4px 0px #7A5DC9;
+}
+
+/* Giant faint hollow hero watermark matching the reference video */
+.text-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(41, 41, 41, 0.085);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Minimal button press interaction matching hard-shadow language */
+.btn-press {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn-press:hover {
+  transform: translate(-2px, -2px);
+}
+
+.btn-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift:hover {
+  transform: translate(-3px, -3px);
+}
+
+.card-lift-black:hover {
+  box-shadow: 9px 9px 0px #111111;
+}
+
+.card-lift-purple:hover {
+  box-shadow: 9px 9px 0px #7A5DC9;
+}
+
+/* Infinite footer marquee ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .btn-press,
+  .card-lift {
+    transition: none;
+  }
+
+  .btn-press:hover,
+  .card-lift:hover {
+    transform: none;
+  }
+}
