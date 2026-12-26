@@ -121,9 +121,6 @@ export default function HeroSection() {
                   <SocialIcon name={social.key} className="h-4 w-4" />
                 </a>
               ))}
-              <span className="ml-2 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#77716B]">
-                [REPLACE SOCIAL LINKS]
-              </span>
             </motion.div>
           </div>
 

@@ -1,12 +1,14 @@
 /**
  * CENTRALIZED PORTFOLIO CONTENT
  * -----------------------------------------------------------------------------
- * Replace any placeholder values inside this file with your real details.
- * No layout or styling files need to be edited when updating your content.
+ * Populated with verified public info from GitHub (@aparnamaity) and your
+ * provided LinkedIn profile URL.
  *
- * For images: place your files in `/public/images/` and set `src` to e.g.
+ * Items wrapped in [brackets] are still placeholders waiting for your details
+ * (LinkedIn profile details weren't publicly accessible to auto-import).
+ *
+ * For images: place files in `/public/images/` and set `image` / `src` to e.g.
  *   "/images/profile.jpg"
- * When `image` is null/empty, a clean editorial placeholder frame is rendered.
  */
 
 export const siteMeta = {
@@ -19,20 +21,20 @@ export const siteMeta = {
   year: new Date().getFullYear(),
   copyrightName: 'Aparna Maity',
   heroIntro:
-    '[Short introduction placeholder — replace with 2–3 sentences describing who you are, what excites you about AI/ML, and what you are currently building or exploring.]',
+    'B.Tech CSE (AIML) student at Techno International New Town, Kolkata, who enjoys building software with Python and FastAPI—focused on clean backend architectures, responsive interfaces, and practical developer tools.',
   resumeUrl: '#resume-placeholder',
   profileImage: null, // e.g., '/images/profile.jpg'
-  profileImageAlt: 'Aparna Maity profile photograph placeholder',
+  profileImageAlt: 'Aparna Maity portrait photograph',
   aboutImages: [
     {
       src: null, // e.g., '/images/about-1.jpg'
-      alt: 'Personal photo placeholder 01',
+      alt: 'Aparna Maity photo placeholder 01',
       label: 'PHOTO 01',
       hint: 'Add /public/images/about-1.jpg',
     },
     {
       src: null, // e.g., '/images/about-2.jpg'
-      alt: 'Personal photo placeholder 02',
+      alt: 'Aparna Maity photo placeholder 02',
       label: 'PHOTO 02',
       hint: 'Add /public/images/about-2.jpg',
     },
@@ -50,57 +52,61 @@ export const navLinks = [
 ];
 
 export const socialLinks = [
-  { label: 'GitHub', key: 'github', href: 'https://github.com/your-username' },
-  { label: 'LinkedIn', key: 'linkedin', href: 'https://linkedin.com/in/your-profile' },
-  { label: 'Email', key: 'email', href: 'mailto:your.email@example.com' },
+  { label: 'GitHub', key: 'github', href: 'https://github.com/aparnamaity' },
+  {
+    label: 'LinkedIn',
+    key: 'linkedin',
+    href: 'https://www.linkedin.com/in/aparna-maity-693963432',
+  },
+  { label: 'Email', key: 'email', href: 'mailto:aparnamaity2609@gmail.com' },
 ];
 
 /**
  * Hero stat strip (horizontal bordered rows directly under hero CTAs).
- * Update `value` and `label` with your verified numbers.
+ * Uses verified public GitHub counts; update CGPA whenever ready.
  */
 export const heroStats = [
-  { value: '[X.X]', label: 'ACADEMIC SCORE' },
-  { value: '[X]×', label: 'HACKATHON HIGHLIGHTS' },
-  { value: '[XX]+', label: 'PROJECTS / MODELS' },
-  { value: '[XXX]+', label: 'PROBLEMS / CONTRIBUTIONS' },
+  { value: '3', label: 'DEPLOYED APPS' },
+  { value: '8', label: 'PUBLIC REPOS' },
+  { value: 'AIML', label: 'B.TECH CSE TRACK' },
+  { value: '[X.X]', label: 'CGPA [UPDATE]' },
 ];
 
 export const aboutContent = {
   eyebrow: 'ABOUT ME',
   headingLines: ['WHO', 'I AM.'],
-  lead: '[Bold lead statement placeholder — summarize your curiosity for AI/ML and how you approach turning ideas into practical systems.]',
+  lead: 'I am a B.Tech CSE (AIML) student at Techno International New Town who loves building software with Python and FastAPI.',
   paragraphs: [
-    '[Paragraph 01 placeholder — Share your academic background, where you are studying, and what first drew you toward computer science, data, and machine learning.]',
-    '[Paragraph 02 placeholder — Describe your developer journey so far: learning foundations, experimenting with projects, collaborating with peers, and areas you are eager to grow into.]',
+    'Based in Kolkata, India, I focus on crafting clean backend architectures, responsive user interfaces, and aesthetic developer tools. So far I have built and deployed three full-stack web applications—Evently, PennyPetal, and ClubHub.',
+    '[Add more about your journey — e.g., what sparked your interest in AI/ML, favorite topics you are exploring right now, and communities or clubs you participate in.]',
   ],
   quote:
-    '[Pull quote placeholder — Add a short line that captures your mindset, work ethic, or learning philosophy.]',
+    '[Pull quote placeholder — Add a short line that captures your mindset or learning philosophy.]',
   closing:
-    '[Closing note placeholder — Briefly mention what kind of internships, research projects, hackathons, or collaborations you are open to.]',
+    'Open to collaborations, hackathons, discussions, and learning opportunities in AI/ML, Python backend development, and full-stack engineering.',
   educationSummary: [
-    { label: 'DEGREE', value: '[Your Degree & Major]' },
-    { label: 'INSTITUTION', value: '[Your College / University]' },
+    { label: 'DEGREE', value: 'B.Tech CSE (AIML)' },
+    { label: 'INSTITUTION', value: 'Techno International New Town' },
     { label: 'GRADUATION', value: '[Expected Year]' },
   ],
 };
 
 /**
  * Journey / Experience timeline entries.
- * Replace each item with real roles, hackathons, events, or milestones.
+ * Replace placeholders with LinkedIn experience, roles, hackathons, or events.
  */
 export const journeyEntries = [
   {
     date: '[MONTH YYYY — PRESENT]',
-    title: '[Role / Experience Title Placeholder]',
-    organization: '[Organization / Lab / Club Name]',
-    type: 'EXPERIENCE',
+    title: 'B.Tech CSE (AIML) Student & Builder',
+    organization: 'Techno International New Town, Kolkata',
+    type: 'EDUCATION / BUILD',
     shadow: 'black',
     bullets: [
-      '[Describe a key responsibility, experiment, or contribution here.]',
-      '[Highlight measurable impact, learning outcome, or collaboration.]',
+      'Built and deployed full-stack web applications using Python, FastAPI, SQLAlchemy, SQLite, React, and Tailwind CSS.',
+      '[Add campus clubs, volunteering, labs, or technical events here.]',
     ],
-    tags: ['[TAG 01]', '[TAG 02]', '[TAG 03]'],
+    tags: ['PYTHON', 'FASTAPI', 'FULL-STACK'],
   },
   {
     date: '[MONTH YYYY — MONTH YYYY]',
@@ -110,19 +116,19 @@ export const journeyEntries = [
     shadow: 'purple',
     bullets: [
       '[Outline the problem statement your team explored or built for.]',
-      '[Mention your role in the team, prototype built, or final outcome.]',
+      '[Mention your role in the team, prototype built, or final takeaway.]',
     ],
-    tags: ['[TAG 01]', '[TAG 02]', '[TAG 03]'],
+    tags: ['[TAG 01]', '[TAG 02]'],
   },
   {
     date: '[MONTH YYYY — MONTH YYYY]',
-    title: '[Participation / Community Role Placeholder]',
-    organization: '[Community / Workshop / Program Name]',
-    type: 'COMMUNITY',
+    title: '[Experience / Community Role Placeholder]',
+    organization: '[Organization / Community Name]',
+    type: 'EXPERIENCE',
     shadow: 'black',
     bullets: [
-      '[Share what you contributed, learned, or organized during this program.]',
-      '[Add links or notable takeaways once finalized.]',
+      '[Share responsibilities, workshops, or contributions from LinkedIn.]',
+      '[Highlight key learnings or collaborations.]',
     ],
     tags: ['[TAG 01]', '[TAG 02]'],
   },
@@ -134,121 +140,119 @@ export const journeyEntries = [
 export const educationEntries = [
   {
     period: '[20XX — 20XX]',
-    degree: '[Bachelor Degree / Major Placeholder]',
-    institution: '[University / Institute Name, City, State]',
-    highlight: 'CGPA: [X.X / 10]',
+    degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
+    institution: 'Techno International New Town, Kolkata, West Bengal',
+    highlight: 'CGPA: [Update CGPA]',
     coursework: [
       '[COURSEWORK 01]',
       '[COURSEWORK 02]',
       '[COURSEWORK 03]',
       '[COURSEWORK 04]',
-      '[COURSEWORK 05]',
-      '[COURSEWORK 06]',
     ],
   },
   {
     period: '[20XX]',
-    degree: '[Higher Secondary / School Qualification Placeholder]',
+    degree: '[Higher Secondary (Class XII) Placeholder]',
     institution: '[School Name, City, State]',
-    highlight: 'Score: [XX%]',
+    highlight: 'Score: [Update Score]',
     coursework: [],
   },
 ];
 
 /**
- * Featured projects showcase.
- * Replace placeholders with real descriptions, tech stacks, images, and links.
+ * Featured projects showcase populated directly from GitHub (@aparnamaity).
+ * Drop screenshots into `/public/images/` and update `image` to show previews.
  */
 export const projects = [
   {
     index: '01',
-    title: '[Project Title 01]',
+    title: 'Evently — Event Discovery & Ticket Booking',
     description:
-      '[Concise one-to-two sentence overview explaining what this project does and who it is built for.]',
+      'Full-stack event discovery, interactive venue seat selection, and digital QR ticket-booking PWA featuring three role-isolated experiences for Customers, Organizers, and Administrators.',
     problem:
-      '[Briefly describe the core challenge or real-world gap this project addresses.]',
+      'Live event discovery often splits seat selection, reservation locking, role permissions, and digital pass verification across disconnected tools.',
     solution:
-      '[Explain the approach, model/architecture idea, or workflow you built to solve it.]',
-    tags: ['[TECH 01]', '[TECH 02]', '[TECH 03]', '[TECH 04]'],
-    image: null, // e.g., '/images/project-1.jpg'
-    liveUrl: null, // e.g., 'https://your-live-demo.com'
-    githubUrl: 'https://github.com/your-username/project-1',
-    status: 'ADD LIVE LINK',
+      'Built an installable React + Vite + FastAPI + SQLAlchemy platform with dynamic venue seat maps, 15-minute atomic seat holds, scannable QR passes, and strict API role isolation.',
+    tags: ['REACT', 'VITE', 'TAILWIND CSS', 'FASTAPI', 'PYTHON', 'SQLALCHEMY', 'PWA'],
+    image: null, // e.g., '/images/evently.jpg'
+    liveUrl: 'https://evently-frontend-vert.vercel.app',
+    githubUrl: 'https://github.com/aparnamaity/evently',
+    status: 'LIVE',
     shadow: 'black',
   },
   {
     index: '02',
-    title: '[Project Title 02]',
+    title: 'PennyPetal — Pastel Expense Tracker',
     description:
-      '[Concise one-to-two sentence overview explaining what this project does and what makes it interesting.]',
+      'Responsive personal expense tracker and budget management app designed for students to record spending in Indian Rupees (₹), analyze category habits, and get monthly budget alerts.',
     problem:
-      '[Briefly describe the problem statement or dataset challenge this project targets.]',
+      'Many finance apps feel cluttered or overly complex for students trying to track daily expenses and stay within a simple monthly budget.',
     solution:
-      '[Explain your technical approach, evaluation plan, or key implementation details.]',
-    tags: ['[TECH 01]', '[TECH 02]', '[TECH 03]'],
-    image: null, // e.g., '/images/project-2.jpg'
-    liveUrl: null,
-    githubUrl: 'https://github.com/your-username/project-2',
-    status: 'IN DEVELOPMENT',
+      'Built a FastAPI + SQLite3 + Pydantic v2 backend paired with an interactive Chart.js dashboard, automated multi-tiered budget alerts, dual light/dark themes, and PWA support.',
+    tags: ['PYTHON', 'FASTAPI', 'SQLITE', 'PYDANTIC V2', 'CHART.JS', 'JAVASCRIPT'],
+    image: null, // e.g., '/images/pennypetal.jpg'
+    liveUrl: 'https://pennypetal.onrender.com',
+    githubUrl: 'https://github.com/aparnamaity/PennyPetal',
+    status: 'LIVE',
     shadow: 'purple',
   },
   {
     index: '03',
-    title: '[Project Title 03]',
+    title: 'ClubHub — Smart Campus Platform',
     description:
-      '[Concise one-to-two sentence overview explaining the goal, scope, and core capability of this project.]',
+      'Full-stack campus club management platform unifying extracurricular club applications, event ticketing with digital passes, collaboration feeds, and verifiable digital achievement badges.',
     problem:
-      '[Briefly describe the bottleneck, user need, or research question behind this work.]',
+      'Student club directories, membership approvals, event registrations, and achievement tracking are often fragmented across spreadsheets and forms.',
     solution:
-      '[Outline the pipeline, interface, or ML system you designed to address it.]',
-    tags: ['[TECH 01]', '[TECH 02]', '[TECH 03]', '[TECH 04]'],
-    image: null, // e.g., '/images/project-3.jpg'
-    liveUrl: null,
-    githubUrl: 'https://github.com/your-username/project-3',
-    status: 'ADD LIVE LINK',
+      'Engineered a FastAPI + SQLAlchemy platform with bcrypt/JWT authentication, duplicate-safe club approval workflows, Swagger API docs, and a responsive multi-theme frontend.',
+    tags: ['PYTHON', 'FASTAPI', 'SQLALCHEMY', 'SQLITE', 'JWT', 'JAVASCRIPT'],
+    image: null, // e.g., '/images/clubhub.jpg'
+    liveUrl: 'https://club-hub-inky.vercel.app/',
+    githubUrl: 'https://github.com/aparnamaity/club-hub',
+    status: 'LIVE',
     shadow: 'black',
   },
 ];
 
 /**
- * AI/ML Focus Area tiles ("INTELLIGENCE STACK.") matching reference 2-col/3-col grid.
+ * Focus Area tiles ("INTELLIGENCE STACK.") — verified domains + editable ML placeholders.
  */
 export const intelligenceFocus = [
-  { icon: 'brain', label: '[FOCUS AREA 01]' },
-  { icon: 'cpu', label: '[FOCUS AREA 02]' },
-  { icon: 'eye', label: '[FOCUS AREA 03]' },
-  { icon: 'message', label: '[FOCUS AREA 04]' },
-  { icon: 'database', label: '[FOCUS AREA 05]' },
-  { icon: 'layers', label: '[FOCUS AREA 06]' },
+  { icon: 'code', label: 'PYTHON & APIS' },
+  { icon: 'layers', label: 'FULL-STACK WEB' },
+  { icon: 'database', label: 'SQL & DATABASES' },
+  { icon: 'brain', label: 'AI / ML TRACK' },
+  { icon: 'cpu', label: '[ML FOCUS 01]' },
+  { icon: 'eye', label: '[ML FOCUS 02]' },
 ];
 
 /**
- * Categorized Skills / Tool Belt cards with alternating black & purple offset shadows.
+ * Categorized Skills / Tool Belt cards populated from verified GitHub repos.
  */
 export const skillCategories = [
   {
     title: 'PROGRAMMING LANGUAGES',
     icon: 'code',
     shadow: 'black',
-    items: ['[Language 01]', '[Language 02]', '[Language 03]', '[Language 04]'],
+    items: ['Python', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'SQL'],
   },
   {
     title: 'FRAMEWORKS & LIBRARIES',
     icon: 'layers',
     shadow: 'purple',
-    items: ['[Framework 01]', '[Framework 02]', '[Library 01]', '[Library 02]'],
+    items: ['FastAPI', 'React', 'Vite', 'Tailwind CSS', 'SQLAlchemy', 'Pydantic v2', 'Chart.js'],
   },
   {
-    title: 'AI / ML TECHNOLOGIES',
+    title: 'AI / ML & BACKEND',
     icon: 'brain',
     shadow: 'black',
-    items: ['[AI/ML Tool 01]', '[AI/ML Tool 02]', '[AI/ML Tool 03]', '[AI/ML Tool 04]'],
+    items: ['REST APIs', 'Uvicorn', 'JWT & bcrypt Auth', 'PWA', '[Add ML Libraries]'],
   },
   {
     title: 'DEVELOPER TOOLS',
     icon: 'wrench',
     shadow: 'purple',
-    items: ['[Tool 01]', '[Tool 02]', '[Tool 03]', '[Tool 04]'],
+    items: ['Git', 'GitHub', 'SQLite', 'Vercel', 'Render'],
   },
 ];
 
@@ -259,35 +263,35 @@ export const achievementsIntro = {
   eyebrow: 'ACHIEVEMENTS',
   headingLines: ['MILESTONES', '& GROWTH.'],
   subtitle:
-    '[Subtitle placeholder — share hackathons, academic milestones, recognitions, or meaningful steps in your learning journey so far.]',
+    'Highlights and meaningful steps from building projects, learning full-stack fundamentals, and growing toward AI/ML engineering.',
 };
 
 export const achievementCards = [
+  {
+    kind: 'SHIPPED',
+    date: '2026',
+    title: 'Deployed 3 Full-Stack Web Apps',
+    issuer: 'GitHub (@aparnamaity)',
+    description:
+      'Designed, built, and deployed Evently, PennyPetal, and ClubHub with Python/FastAPI backends live on Vercel and Render.',
+    link: 'https://github.com/aparnamaity',
+  },
   {
     kind: 'HACKATHON',
     date: '[YEAR]',
     title: '[Hackathon Participation / Highlight Placeholder]',
     issuer: '[Event / Organizer Name]',
     description:
-      '[Short placeholder describing the problem your team tackled, what you learned, or any recognition received.]',
-    link: null,
-  },
-  {
-    kind: 'MILESTONE',
-    date: '[YEAR]',
-    title: '[Personal / Academic Milestone Placeholder]',
-    issuer: '[Institution / Community Name]',
-    description:
-      '[Short placeholder highlighting a project shipped, event volunteered at, or personal goal achieved.]',
+      '[Short placeholder — share your LinkedIn hackathon experience, team role, or key learning here.]',
     link: null,
   },
   {
     kind: 'RECOGNITION',
     date: '[YEAR]',
-    title: '[Award / Recognition Title Placeholder]',
-    issuer: '[Organization / Program Name]',
+    title: '[Award / Milestone Title Placeholder]',
+    issuer: '[Institution / Organization Name]',
     description:
-      '[Short placeholder describing why this highlight was earned or what stood out.]',
+      '[Short placeholder — add any academic, club, or community recognition you would like featured.]',
     link: null,
   },
 ];
@@ -300,7 +304,7 @@ export const certificatesIntro = {
   eyebrow: 'CERTIFICATES',
   headingLines: ['LEARNING', '& CREDENTIALS.'],
   subtitle:
-    '[Subtitle placeholder — verified courses, workshops, bootcamps, and hands-on programs completed along the way.]',
+    '[Share your certificates from LinkedIn or drop images in /public/images/ to showcase verified courses, workshops, and credentials here.]',
 };
 
 export const certificates = [
@@ -340,25 +344,25 @@ export const certificates = [
 ];
 
 export const codingProfiles = [
-  { label: '[Platform 01]', href: '#' },
-  { label: '[Platform 02]', href: '#' },
-  { label: '[Platform 03]', href: '#' },
+  { label: 'GitHub', href: 'https://github.com/aparnamaity' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aparna-maity-693963432' },
+  { label: '[LeetCode / Other]', href: '#' },
 ];
 
 export const contactContent = {
   eyebrow: 'CONTACT',
   heading: "Let's Build Something Meaningful.",
   subtitle:
-    '[Contact subtitle placeholder — let visitors know what opportunities, collaborations, or conversations you welcome.]',
-  email: 'your.email@example.com',
+    'Feel free to reach out for collaborations, hackathons, discussions, or just to say hi!',
+  email: 'aparnamaity2609@gmail.com',
   phone: '+91 [Phone Placeholder]',
-  location: '[City, State, India]',
+  location: 'Kolkata, West Bengal, India',
 };
 
 export const marqueeItems = [
   'APARNA MAITY',
   'ASPIRING AI/ML ENGINEER',
-  'MACHINE LEARNING',
-  'BUILD & LEARN',
-  'OPEN TO COLLABORATION',
+  'PYTHON & FASTAPI',
+  'FULL-STACK BUILDER',
+  'KOLKATA, INDIA',
 ];
