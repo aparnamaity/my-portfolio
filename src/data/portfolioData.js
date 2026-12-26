@@ -97,6 +97,19 @@ export const aboutContent = {
  */
 export const journeyEntries = [
   {
+    date: '2026 – 2027',
+    title: 'Campus Ambassador',
+    organization: "Techkriti'27 – IIT Kanpur",
+    type: 'CAMPUS AMBASSADOR',
+    shadow: 'purple',
+    bullets: [
+      "Selected as a Campus Ambassador for Techkriti'27, the annual technical and entrepreneurial festival organized by IIT Kanpur.",
+      'Secured Rank #15 among 3,000+ Campus Ambassadors/students.',
+      "Representing Techkriti'27 at the campus level and promoting its events, competitions, workshops and initiatives.",
+    ],
+    tags: ['CAMPUS AMBASSADOR', 'LEADERSHIP', 'COMMUNITY'],
+  },
+  {
     date: '[MONTH YYYY — PRESENT]',
     title: 'B.Tech CSE (AIML) Student & Builder',
     organization: 'Techno International New Town, Kolkata',
