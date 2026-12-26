@@ -45,7 +45,8 @@ export const navLinks = [
   { number: '03', label: 'PROJECTS', href: '#projects' },
   { number: '04', label: 'SKILLS', href: '#skills' },
   { number: '05', label: 'ACHIEVEMENTS', href: '#achievements' },
-  { number: '06', label: 'CONTACT', href: '#contact' },
+  { number: '06', label: 'CERTIFICATES', href: '#certificates' },
+  { number: '07', label: 'CONTACT', href: '#contact' },
 ];
 
 export const socialLinks = [
@@ -252,39 +253,89 @@ export const skillCategories = [
 ];
 
 /**
- * Achievements section: unified bordered stats grid + certificates/highlights cards.
+ * Achievements section: honest milestone & highlight cards (no inflated stats grid).
  */
-export const achievementStats = [
-  { value: '[X.X]', label: 'ACADEMIC CGPA', subtitle: '[Details placeholder]' },
-  { value: '[XX]+', label: 'PROBLEMS / LABS', subtitle: '[Details placeholder]' },
-  { value: '[X]×', label: 'HACKATHONS', subtitle: '[Details placeholder]' },
-  { value: '[XX]+', label: 'CERTIFICATES / EVENTS', subtitle: '[Details placeholder]' },
-];
+export const achievementsIntro = {
+  eyebrow: 'ACHIEVEMENTS',
+  headingLines: ['MILESTONES', '& GROWTH.'],
+  subtitle:
+    '[Subtitle placeholder — share hackathons, academic milestones, recognitions, or meaningful steps in your learning journey so far.]',
+};
 
 export const achievementCards = [
   {
     kind: 'HACKATHON',
     date: '[YEAR]',
-    title: '[Hackathon Achievement Title Placeholder]',
+    title: '[Hackathon Participation / Highlight Placeholder]',
     issuer: '[Event / Organizer Name]',
-    description: '[Short placeholder describing the recognition, track, or team milestone.]',
+    description:
+      '[Short placeholder describing the problem your team tackled, what you learned, or any recognition received.]',
     link: null,
   },
   {
-    kind: 'CERTIFICATE',
+    kind: 'MILESTONE',
     date: '[YEAR]',
-    title: '[Certificate Title Placeholder]',
-    issuer: '[Issuing Platform / Institution]',
-    description: '[Short placeholder summarizing the topic or coursework completed.]',
+    title: '[Personal / Academic Milestone Placeholder]',
+    issuer: '[Institution / Community Name]',
+    description:
+      '[Short placeholder highlighting a project shipped, event volunteered at, or personal goal achieved.]',
     link: null,
   },
   {
     kind: 'RECOGNITION',
     date: '[YEAR]',
     title: '[Award / Recognition Title Placeholder]',
-    issuer: '[Institution / Organization Name]',
-    description: '[Short placeholder describing why this highlight was awarded.]',
+    issuer: '[Organization / Program Name]',
+    description:
+      '[Short placeholder describing why this highlight was earned or what stood out.]',
     link: null,
+  },
+];
+
+/**
+ * Certificates section: dedicated cards for courses, workshops & credentials.
+ * Drop certificate images into `/public/images/` and set `image` to e.g. '/images/cert-1.jpg'.
+ */
+export const certificatesIntro = {
+  eyebrow: 'CERTIFICATES',
+  headingLines: ['LEARNING', '& CREDENTIALS.'],
+  subtitle:
+    '[Subtitle placeholder — verified courses, workshops, bootcamps, and hands-on programs completed along the way.]',
+};
+
+export const certificates = [
+  {
+    index: '01',
+    date: '[MONTH YYYY]',
+    title: '[Certificate Title 01 Placeholder]',
+    issuer: '[Issuing Platform / Institution]',
+    image: null, // e.g., '/images/cert-1.jpg'
+    credentialId: '[ID Placeholder]',
+    skills: ['[TOPIC 01]', '[TOPIC 02]'],
+    credentialUrl: null,
+    shadow: 'black',
+  },
+  {
+    index: '02',
+    date: '[MONTH YYYY]',
+    title: '[Certificate Title 02 Placeholder]',
+    issuer: '[Issuing Platform / Institution]',
+    image: null, // e.g., '/images/cert-2.jpg'
+    credentialId: '[ID Placeholder]',
+    skills: ['[TOPIC 01]', '[TOPIC 02]'],
+    credentialUrl: null,
+    shadow: 'purple',
+  },
+  {
+    index: '03',
+    date: '[MONTH YYYY]',
+    title: '[Certificate Title 03 Placeholder]',
+    issuer: '[Issuing Platform / Institution]',
+    image: null, // e.g., '/images/cert-3.jpg'
+    credentialId: '[ID Placeholder]',
+    skills: ['[TOPIC 01]', '[TOPIC 02]'],
+    credentialUrl: null,
+    shadow: 'black',
   },
 ];
 

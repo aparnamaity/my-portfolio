@@ -1,7 +1,7 @@
 import { ArrowUpRight, Award } from 'lucide-react';
 import {
   achievementCards,
-  achievementStats,
+  achievementsIntro,
   codingProfiles,
 } from '../data/portfolioData';
 import Reveal from './Reveal';
@@ -15,36 +15,13 @@ export default function AchievementsSection() {
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <SectionHeader
-          eyebrow="ACHIEVEMENTS"
-          headingLines={['BY THE', 'NUMBERS.']}
+          eyebrow={achievementsIntro.eyebrow}
+          headingLines={achievementsIntro.headingLines}
+          subtitle={achievementsIntro.subtitle}
         />
 
-        {/* Unified bordered grid box matching reference video */}
-        <Reveal>
-          <div className="shadow-hard-black grid divide-y divide-[#292929] border-[1.5px] border-[#292929] bg-[#FFFFFF] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-            {achievementStats.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col items-center justify-center px-6 py-10 text-center sm:py-12 ${
-                  idx >= 2 ? 'sm:border-t sm:border-[#292929] lg:border-t-0' : ''
-                }`}
-              >
-                <span className="font-display text-4xl font-bold tracking-[-0.04em] text-[#171717] tabular-nums sm:text-5xl">
-                  {stat.value}
-                </span>
-                <span className="mt-3 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A5DC9]">
-                  {stat.label}
-                </span>
-                <span className="mt-1.5 text-xs text-[#77716B]">
-                  {stat.subtitle}
-                </span>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Minimal Cards for Hackathons, Certificates & Recognition */}
-        <div className="mt-14 grid gap-6 md:grid-cols-3 md:gap-7">
+        {/* Minimal Cards for Hackathons, Milestones & Recognition */}
+        <div className="grid gap-6 md:grid-cols-3 md:gap-7">
           {achievementCards.map((item, idx) => (
             <Reveal key={item.title + idx} delay={idx * 0.08}>
               <article
@@ -90,12 +67,12 @@ export default function AchievementsSection() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#171717] transition-colors hover:text-[#7A5DC9]"
                     >
-                      VIEW CREDENTIAL
+                      VIEW DETAILS
                       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
                     </a>
                   ) : (
                     <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#77716B]">
-                      [CREDENTIAL LINK PLACEHOLDER]
+                      [LINK PLACEHOLDER]
                     </span>
                   )}
                 </div>
