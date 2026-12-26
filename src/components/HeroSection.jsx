@@ -1,10 +1,29 @@
-import { ArrowRight, ChevronsRight, Download } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronsRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { heroStats, siteMeta, socialLinks } from '../data/portfolioData';
-import { GeometricHeroGraphic, SocialIcon } from './IconMap';
+import { contactContent, heroStats, siteMeta, socialLinks } from '../data/portfolioData';
+import { SocialIcon } from './IconMap';
+import NeuralCanvas from './NeuralCanvas';
+import NeuralLabCard from './NeuralLabCard';
+
+const STATUS_LINES = [
+  'B.Tech CSE (AIML) · Kolkata',
+  'Python · FastAPI · Full-Stack',
+  'Exploring Neural Networks & ML',
+  'Building Practical Software',
+];
 
 export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [lineIdx, setLineIdx] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return undefined;
+    const id = window.setInterval(() => {
+      setLineIdx((prev) => (prev + 1) % STATUS_LINES.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion]);
 
   const handleScrollTo = (e, selector) => {
     e.preventDefault();
@@ -19,12 +38,15 @@ export default function HeroSection() {
       id="hero"
       className="relative overflow-x-clip border-b border-[#292929] bg-[#F9F3E7]"
     >
+      {/* Interactive neural constellation canvas reacting to cursor */}
+      <NeuralCanvas />
+
       {/* Giant faint hollow watermark behind hero matching reference video */}
       <div
         className="pointer-events-none absolute top-4 left-1/2 z-0 -translate-x-1/2 overflow-hidden whitespace-nowrap sm:top-6"
         aria-hidden="true"
       >
-        <span className="text-watermark font-display text-[28vw] font-bold uppercase leading-none tracking-[-0.05em] sm:text-[22vw] lg:text-[17rem]">
+        <span className="text-watermark font-display text-[28vw] font-bold uppercase leading-none tracking-[0.02em] sm:text-[22vw] lg:text-[17rem]">
           {siteMeta.watermarkText}
         </span>
       </div>
@@ -47,7 +69,7 @@ export default function HeroSection() {
             </motion.div>
 
             <motion.h1
-              className="font-display text-[3.35rem] font-bold uppercase leading-[0.92] tracking-[-0.04em] text-[#171717] sm:text-7xl lg:text-[5.8rem]"
+              className="font-display text-[3.1rem] font-bold uppercase leading-[1.03] tracking-[0.02em] text-[#171717] sm:text-7xl lg:text-[5.5rem]"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
@@ -59,8 +81,30 @@ export default function HeroSection() {
               </span>
             </motion.h1>
 
+            {/* Live AI/ML terminal status line */}
+            <motion.div
+              className="mt-5 inline-flex items-center gap-2 border-[1.5px] border-[#292929] bg-[#FFFFFF] px-3.5 py-2 shadow-[3px_3px_0px_#7A5DC9]"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.24 }}
+            >
+              <span className="font-display text-[11px] font-bold text-[#7A5DC9]">
+                &gt;_
+              </span>
+              <span
+                key={lineIdx}
+                className="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#171717] sm:text-xs"
+              >
+                {STATUS_LINES[lineIdx]}
+              </span>
+              <span
+                className="neural-pulse inline-block h-3.5 w-1.5 bg-[#7A5DC9]"
+                aria-hidden="true"
+              />
+            </motion.div>
+
             <motion.p
-              className="mt-6 max-w-xl text-sm leading-relaxed text-[#77716B] sm:text-base"
+              className="mt-6 max-w-xl text-sm leading-relaxed text-[#1f2937] sm:text-base"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.28 }}
@@ -85,17 +129,8 @@ export default function HeroSection() {
               </a>
 
               <a
-                href={siteMeta.resumeUrl}
+                href={`mailto:${contactContent.email}`}
                 className="btn-press shadow-hard-black-sm inline-flex w-full items-center justify-center gap-2 border-[1.5px] border-[#292929] bg-[#FFFFFF] px-7 py-3.5 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#171717] hover:bg-[#F3EBDD] sm:w-auto"
-              >
-                RESUME
-                <Download className="h-3.5 w-3.5" strokeWidth={2.2} />
-              </a>
-
-              <a
-                href="#contact"
-                onClick={(e) => handleScrollTo(e, '#contact')}
-                className="inline-flex w-full items-center justify-center gap-2 border-[1.5px] border-transparent px-4 py-3 font-display text-xs font-bold uppercase tracking-[0.18em] text-[#171717] transition-colors hover:text-[#7A5DC9] sm:w-auto sm:justify-start"
               >
                 CONTACT ME
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -124,57 +159,37 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right tilted editorial profile card matching reference square sticker */}
+          {/* Right tilted interactive AI/ML Neural Lab card */}
           <motion.div
             className="flex justify-center lg:col-span-5 lg:justify-end"
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, rotate: 4 }}
-            animate={{ opacity: 1, scale: 1, rotate: 3 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, rotate: 3 }}
+            animate={{ opacity: 1, scale: 1, rotate: 2.5 }}
             transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="shadow-hard-black-lg group relative w-full max-w-[300px] border-[1.5px] border-[#292929] bg-[#FFFFFF] transition-transform duration-300 ease-out hover:rotate-0 sm:max-w-[340px]">
-              <div className="relative aspect-square overflow-hidden border-b-[1.5px] border-[#292929] bg-[#F3EBDD]">
-                {siteMeta.profileImage ? (
-                  <img
-                    src={siteMeta.profileImage}
-                    alt={siteMeta.profileImageAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <>
-                    <GeometricHeroGraphic />
-                    <div className="absolute right-3 bottom-3 border border-[#292929] bg-[#FFFFFF] px-2.5 py-1 font-display text-[9px] font-bold uppercase tracking-[0.18em] text-[#171717]">
-                      PHOTO PLACEHOLDER
-                    </div>
-                  </>
-                )}
-              </div>
-              <div className="flex items-center justify-between bg-[#FFFFFF] px-4 py-3">
-                <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#171717]">
-                  {siteMeta.fullName}
-                </span>
-                <span className="inline-block h-2.5 w-2.5 bg-[#7A5DC9]" aria-hidden="true" />
-              </div>
-            </div>
+            <NeuralLabCard />
           </motion.div>
         </div>
       </div>
 
-      {/* Signature full-width horizontal bordered stats strip matching reference video */}
+      {/* Signature full-width horizontal bordered focus strip */}
       <div className="border-t border-[#292929] bg-[#F3EBDD]/60">
         <div className="mx-auto grid max-w-6xl divide-y divide-[#292929] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-          {heroStats.map((stat, idx) => (
+          {heroStats.map((item, idx) => (
             <div
-              key={stat.label}
-              className={`flex items-baseline gap-3 px-5 py-4 sm:px-6 sm:py-5 lg:px-7 ${
+              key={item.label}
+              className={`flex flex-col gap-1 px-5 py-4 sm:px-6 sm:py-5 lg:px-7 ${
                 idx >= 2 ? 'sm:border-t sm:border-[#292929] lg:border-t-0' : ''
               }`}
             >
-              <span className="font-display text-2xl font-bold tracking-[-0.03em] text-[#171717] tabular-nums sm:text-3xl">
-                {stat.value}
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A5DC9]">
+                {item.value}
               </span>
-              <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#77716B]">
-                {stat.label}
+              <span className="font-display text-sm font-bold uppercase tracking-[0.06em] text-[#171717]">
+                {item.label}
               </span>
+              {item.subtitle && (
+                <span className="text-xs text-[#1f2937]">{item.subtitle}</span>
+              )}
             </div>
           ))}
         </div>
@@ -182,7 +197,7 @@ export default function HeroSection() {
 
       {/* Centered SCROLL micro-indicator matching reference */}
       <div className="flex flex-col items-center border-t border-[#292929]/20 bg-[#F9F3E7] py-6">
-        <span className="font-display text-[10px] font-bold uppercase tracking-[0.28em] text-[#77716B]">
+        <span className="font-display text-[10px] font-bold uppercase tracking-[0.28em] text-[#1f2937]">
           SCROLL
         </span>
         <span className="mt-2 block h-8 w-[1px] bg-[#292929]/45" aria-hidden="true" />
