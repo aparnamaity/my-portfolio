@@ -79,7 +79,7 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden items-center gap-7 md:flex lg:gap-8"
+            className="hidden items-center gap-4 md:flex lg:gap-7"
             aria-label="Primary navigation"
           >
             {navLinks.map((link) => {

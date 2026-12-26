@@ -8,6 +8,7 @@ import JourneySection from './components/JourneySection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import AchievementsSection from './components/AchievementsSection';
+import CertificatesSection from './components/CertificatesSection';
 import ContactFooter from './components/ContactFooter';
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
           <ProjectsSection />
           <SkillsSection />
           <AchievementsSection />
+          <CertificatesSection />
         </main>
         <ContactFooter />
       </div>
