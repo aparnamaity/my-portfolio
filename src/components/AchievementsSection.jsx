@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   achievementCards,
   achievementsIntro,
@@ -20,62 +20,47 @@ export default function AchievementsSection() {
           subtitle={achievementsIntro.subtitle}
         />
 
-        {/* Minimal Cards for Hackathons, Milestones & Recognition */}
-        <div className="grid gap-6 md:grid-cols-3 md:gap-7">
+        {/* Achievement Cards matching Featured Achievements design */}
+        <div className="grid gap-5">
           {achievementCards.map((item, idx) => (
-            <Reveal key={item.title + idx} delay={idx * 0.08}>
-              <article
-                className={`card-lift flex h-full flex-col justify-between border-[1.5px] border-[#292929] bg-[#FFFFFF] p-6 ${
-                  idx === 1
-                    ? 'shadow-hard-purple card-lift-purple'
-                    : 'shadow-hard-black card-lift-black'
-                }`}
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="border border-[#7A5DC9] bg-[#F3EBDD]/70 px-2.5 py-0.5 font-display text-[9px] font-bold uppercase tracking-[0.18em] text-[#7A5DC9]">
+            <Reveal key={item.title + idx} delay={idx * 0.05}>
+              <article className="shadow-hard-purple card-lift card-lift-purple flex flex-col justify-between gap-5 border-[1.5px] border-[#292929] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:p-6">
+                <div className="max-w-3xl">
+                  <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
+                    <span className="bg-[#7A5DC9] px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-white">
                       {item.kind}
                     </span>
-                    <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#77716B]">
+                    <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#1f2937]">
                       {item.date}
                     </span>
                   </div>
 
-                  <div className="mb-3 flex items-start gap-2.5">
-                    <Award
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5DC9]"
-                      strokeWidth={2}
-                    />
-                    <h3 className="font-display text-base font-bold leading-snug text-[#171717] sm:text-lg">
-                      {item.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-display text-lg font-bold leading-snug text-[#171717] sm:text-xl">
+                    {item.title}
+                  </h3>
 
-                  <p className="text-xs font-medium text-[#171717]/80">
+                  <p className="mt-1 text-xs font-semibold text-[#7A5DC9] sm:text-sm">
                     {item.issuer}
                   </p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#77716B] sm:text-sm">
-                    {item.description}
-                  </p>
-                </div>
 
-                <div className="mt-5 border-t border-[#292929]/15 pt-3.5">
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#171717] transition-colors hover:text-[#7A5DC9]"
-                    >
-                      VIEW DETAILS
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
-                    </a>
-                  ) : (
-                    <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#77716B]">
-                      [LINK PLACEHOLDER]
-                    </span>
+                  {item.description && (
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#1f2937] sm:text-sm">
+                      {item.description}
+                    </p>
                   )}
                 </div>
+
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-press inline-flex shrink-0 items-center justify-center gap-1.5 border-[1.5px] border-[#292929] bg-[#F9F3E7] px-4 py-2.5 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#171717] hover:border-[#7A5DC9] hover:bg-[#7A5DC9] hover:text-white"
+                  >
+                    View Details
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                  </a>
+                )}
               </article>
             </Reveal>
           ))}
@@ -87,7 +72,7 @@ export default function AchievementsSection() {
             <div className="flex items-center gap-3">
               <span className="inline-block h-2.5 w-2.5 bg-[#7A5DC9]" aria-hidden="true" />
               <span className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#171717]">
-                DEVELOPER &amp; CODING PROFILES
+                FEATURED POSTS
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-5">
@@ -95,7 +80,9 @@ export default function AchievementsSection() {
                 <a
                   key={profile.label}
                   href={profile.href}
-                  className="inline-flex items-center gap-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#77716B] transition-colors hover:text-[#7A5DC9]"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#1f2937] transition-colors hover:text-[#7A5DC9]"
                 >
                   {profile.label}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />

@@ -1,5 +1,8 @@
-import { ArrowUpRight, BadgeCheck, Image as ImageIcon } from 'lucide-react';
-import { certificates, certificatesIntro } from '../data/portfolioData';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import {
+  certificates,
+  certificatesIntro,
+} from '../data/portfolioData';
 import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
 
@@ -16,110 +19,79 @@ export default function CertificatesSection() {
           subtitle={certificatesIntro.subtitle}
         />
 
-        <div className="grid gap-6 md:grid-cols-3 md:gap-7">
-          {certificates.map((cert, idx) => {
-            const isPurple = cert.shadow === 'purple';
-            return (
-              <Reveal key={cert.index + cert.title} delay={idx * 0.08}>
-                <article
-                  className={`card-lift group flex h-full flex-col overflow-hidden border-[1.5px] border-[#292929] bg-[#FFFFFF] ${
-                    isPurple
-                      ? 'shadow-hard-purple card-lift-purple'
-                      : 'shadow-hard-black card-lift-black'
-                  }`}
-                >
-                  {/* Signature solid black top header bar echoing Education cards */}
-                  <div className="flex items-center justify-between bg-[#111111] px-5 py-2.5">
-                    <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#F9F3E7]">
-                      CERT {cert.index}
-                    </span>
-                    <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#A8A29B]">
-                      {cert.date}
-                    </span>
-                  </div>
+        {/* Certifications & Participation (compact, scalable grid) */}
+        <div>
+          <Reveal>
+            <div className="mb-5 flex items-center justify-between gap-3 border-b border-[#292929]/25 pb-3">
+              <div className="flex items-center gap-3">
+                <FileText
+                  className="h-4 w-4 text-[#7A5DC9]"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <h3 className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#171717] sm:text-sm">
+                  Certifications &amp; Participation
+                </h3>
+              </div>
+              <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#1f2937]">
+                {String(certificates.length).padStart(2, '0')} CREDENTIALS
+              </span>
+            </div>
+          </Reveal>
 
-                  {/* Certificate image / preview placeholder */}
-                  <div className="relative aspect-[16/10] overflow-hidden border-b-[1.5px] border-[#292929] bg-[#F9F3E7]">
-                    {cert.image ? (
-                      <img
-                        src={cert.image}
-                        alt={`${cert.title} certificate preview`}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center p-5 text-center">
-                        <div className="mb-2.5 flex h-10 w-10 items-center justify-center border-[1.5px] border-[#292929] bg-[#FFFFFF] text-[#7A5DC9]">
-                          <ImageIcon className="h-4 w-4" strokeWidth={1.75} />
-                        </div>
-                        <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#171717]">
-                          CERTIFICATE IMAGE {cert.index}
-                        </span>
-                        <span className="mt-1 text-[10px] text-[#77716B]">
-                          Add /public/images/cert-{Number(cert.index)}.jpg
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Certificate details */}
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {certificates.map((cert, idx) => {
+              const displayIndex = String(idx + 1).padStart(2, '0');
+              return (
+                <Reveal key={cert.id} delay={Math.min(idx * 0.04, 0.2)}>
+                  <article className="shadow-hard-black-sm card-lift card-lift-black flex h-full flex-col justify-between border-[1.5px] border-[#292929] bg-[#FFFFFF] p-5 transition-colors hover:border-[#7A5DC9]">
                     <div>
-                      <div className="flex items-start gap-2.5">
-                        <BadgeCheck
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#7A5DC9]"
-                          strokeWidth={2}
-                        />
-                        <h3 className="font-display text-base font-bold leading-snug text-[#171717] sm:text-lg">
-                          {cert.title}
-                        </h3>
+                      <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#292929]/15 pb-2.5">
+                        <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A5DC9]">
+                          #{displayIndex}
+                        </span>
+                        <span className="font-display text-[10px] font-bold uppercase tracking-[0.16em] text-[#1f2937]">
+                          {cert.date}
+                        </span>
                       </div>
 
-                      <p className="mt-2 text-xs font-medium text-[#77716B] sm:text-sm">
+                      <h4 className="font-display text-base font-bold leading-snug text-[#171717]">
+                        {cert.title}
+                      </h4>
+
+                      <p className="mt-1.5 text-xs font-medium text-[#1f2937]">
                         {cert.issuer}
                       </p>
 
-                      {cert.credentialId && (
-                        <p className="mt-2 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#77716B]">
-                          ID: {cert.credentialId}
+                      {cert.description && (
+                        <p className="mt-2.5 text-xs leading-relaxed text-[#1f2937]">
+                          {cert.description}
                         </p>
                       )}
 
-                      {cert.skills.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {cert.skills.map((skill) => (
-                            <span
-                              key={skill}
-                              className="border border-[#292929]/35 bg-[#F9F3E7] px-2.5 py-1 font-display text-[9px] font-bold uppercase tracking-[0.14em] text-[#171717]"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
+                      {cert.credentialId && (
+                        <p className="mt-2.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#1f2937]">
+                          ID: {cert.credentialId}
+                        </p>
                       )}
                     </div>
 
-                    <div className="mt-5 border-t border-[#292929]/15 pt-3.5">
-                      {cert.credentialUrl ? (
-                        <a
-                          href={cert.credentialUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#171717] transition-colors hover:text-[#7A5DC9]"
-                        >
-                          VIEW CREDENTIAL
-                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
-                        </a>
-                      ) : (
-                        <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[#77716B]">
-                          [CREDENTIAL LINK PLACEHOLDER]
-                        </span>
-                      )}
+                    <div className="mt-4 border-t border-[#292929]/15 pt-3">
+                      <a
+                        href={cert.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-display text-[11px] font-bold uppercase tracking-[0.15em] text-[#171717] transition-colors hover:text-[#7A5DC9]"
+                      >
+                        View Certificate
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      </a>
                     </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
