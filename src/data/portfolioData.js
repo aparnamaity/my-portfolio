@@ -303,23 +303,21 @@ export const certificatesIntro = {
     'Selected recognitions and verified participation certificates. Open any credential directly to inspect the original document.',
 };
 
-//export const featuredCredentials = [
-//   {
-//     id: 'doomsnight-ml-sprint-2026',
-//     badge: 'WINNER',
-//     date: '2026',
-//     title: 'Winner at GDG NSEC DOOMSNIGHT ML SPRINT 2026',
-//     issuer: 'Google Developer Group (GDG) On Campus, NSEC',
-//     description:
-//       'Won the Machine Learning project showcasing competition as Team 1CPA, featuring hands-on ML challenges, project development, and final project presentations.',
-//     file: null, // Add PDF/image path under /public/certificates/ when available
-//   },
-// ];
-
 export const certificates = [
   {
-    id: 'techkriti-27-ca',
+    id: 'doomsnight-ml-sprint-2026',
     index: '01',
+    date: 'DECEMBER 2026',
+    title: 'GDG NSEC DOOMSNIGHT ML SPRINT 2026',
+    issuer: 'Google Developer Group (GDG) On Campus, NSEC',
+    description:
+      'Won the Machine Learning project showcasing competition as Team 1CPA, featuring hands-on ML challenges, project development, and final project presentations.',
+    credentialId: null,
+    file: '/certificates/doomsnight-ml-sprint-2026.pdf',
+  },
+  {
+    id: 'techkriti-27-ca',
+    index: '02',
     date: 'DECEMBER 2026',
     title: "Techkriti'27 Campus Ambassador Program",
     issuer: 'IIT Kanpur',
@@ -330,7 +328,7 @@ export const certificates = [
   },
   {
     id: 'launchx-esummit-26',
-    index: '02',
+    index: '03',
     date: 'DECEMBER 2026',
     title: "LaunchX – E-Summit'26",
     issuer: 'Unstop, Jadavpur University',
@@ -341,7 +339,7 @@ export const certificates = [
   },
   {
     id: 'kolkata-tech-workshop-kshitij',
-    index: '03',
+    index: '04',
     date: 'November 2026',
     title: 'Kolkata Tech Workshop',
     issuer: 'Kshitij, IIT Kharagpur',
@@ -352,7 +350,7 @@ export const certificates = [
   },
   {
     id: 'codesphere-v2',
-    index: '04',
+    index: '05',
     date: 'October 2026',
     title: 'Codesphere V2.0',
     issuer: 'TINT ACM Student Chapter',
@@ -363,7 +361,7 @@ export const certificates = [
   },
   {
     id: 'game-on-imagine-the-impossible',
-    index: '05',
+    index: '06',
     date: 'November 2026',
     title: 'Game On: Imagine the Impossible',
     issuer: 'Google Student Ambassadors (India)',
