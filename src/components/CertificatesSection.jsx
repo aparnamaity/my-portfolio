@@ -19,7 +19,7 @@ export default function CertificatesSection() {
           subtitle={certificatesIntro.subtitle}
         />
 
-        {/* Certifications & Participation (compact, scalable grid) */}
+        {/* Certifications & Participation (uniform 3-column grid) */}
         <div>
           <Reveal>
             <div className="mb-5 flex items-center justify-between gap-3 border-b border-[#292929]/25 pb-3">
@@ -41,7 +41,7 @@ export default function CertificatesSection() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {certificates.map((cert, idx) => {
-              const displayIndex = String(idx + 1).padStart(2, '0');
+              const displayIndex = cert.index || String(idx + 1).padStart(2, '0');
               return (
                 <Reveal key={cert.id} delay={Math.min(idx * 0.04, 0.2)}>
                   <article className="shadow-hard-black-sm card-lift card-lift-black flex h-full flex-col justify-between border-[1.5px] border-[#292929] bg-[#FFFFFF] p-5 transition-colors hover:border-[#7A5DC9]">
